@@ -1,0 +1,3187 @@
+{
+	"info": {
+		"_postman_id": "739bc932-a097-46b6-968b-1ace96ae033c",
+		"name": "Issue Tracker API",
+		"description": "Complete API collection for testing Issue Tracker endpoints - Mini Issue Tracker System",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "40472103",
+		"_collection_link": "https://sfds00.postman.co/workspace/issue-tracker~fca810b2-f29b-460c-b7cd-92b7f65e9958/collection/40472103-739bc932-a097-46b6-968b-1ace96ae033c?action=share&source=collection_link&creator=40472103"
+	},
+	"item": [
+		{
+			"name": "Projects",
+			"item": [
+				{
+					"name": "Get All Projects",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/issue-tracker/projects",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"issue-tracker",
+								"projects"
+							]
+						},
+						"description": "Get all projects with issues count"
+					},
+					"response": [
+						{
+							"name": "Get All Projects",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/issue-tracker/projects",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"issue-tracker",
+										"projects"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:16:37 GMT"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:16:37 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.2.4"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "99"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status_code\": 200,\n    \"message\": \"Projects retrieved successfully\",\n    \"data\": [\n        {\n            \"id\": 1,\n            \"title\": \"Mobile App Development\",\n            \"description\": \"Development of a new mobile application for customer service\",\n            \"created_at\": \"2025-10-16 16:09:14\",\n            \"updated_at\": \"2025-10-16 16:09:14\"\n        },\n        {\n            \"id\": 2,\n            \"title\": \"Website Redesign\",\n            \"description\": \"Complete redesign of the company website\",\n            \"created_at\": \"2025-10-16 16:09:14\",\n            \"updated_at\": \"2025-10-16 16:09:14\"\n        }\n    ]\n}"
+						}
+					]
+				},
+				{
+					"name": "Get Project by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/issue-tracker/projects/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"issue-tracker",
+								"projects",
+								"1"
+							]
+						},
+						"description": "Get a specific project with its issues"
+					},
+					"response": [
+						{
+							"name": "Get Project by ID",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/issue-tracker/projects/1",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"issue-tracker",
+										"projects",
+										"1"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:16:57 GMT"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:16:57 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.2.4"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "98"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status_code\": 200,\n    \"message\": \"Project retrieved successfully\",\n    \"data\": {\n        \"id\": 1,\n        \"title\": \"Mobile App Development\",\n        \"description\": \"Development of a new mobile application for customer service\",\n        \"issues_count\": null,\n        \"issues\": [\n            {\n                \"id\": 1,\n                \"title\": \"Login Feature Not Working\",\n                \"formatted_title\": \"[ISS-001] Login Feature Not Working\",\n                \"description\": \"Users are unable to login using their email and password\",\n                \"status\": \"open\",\n                \"status_label\": \"Open\",\n                \"priority\": \"urgent\",\n                \"priority_label\": \"Urgent\",\n                \"code\": \"ISS-001\",\n                \"due_window\": {\n                    \"start_date\": \"2025-10-16\",\n                    \"end_date\": \"2025-10-23\",\n                    \"is_overdue\": false,\n                    \"days_remaining\": 6,\n                    \"duration\": 7\n                },\n                \"project_id\": 1,\n                \"user_id\": 1,\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:09:14\"\n            },\n            {\n                \"id\": 2,\n                \"title\": \"Add Push Notifications\",\n                \"formatted_title\": \"[ISS-002] Add Push Notifications\",\n                \"description\": \"Implement push notifications for new messages\",\n                \"status\": \"open\",\n                \"status_label\": \"Open\",\n                \"priority\": \"medium\",\n                \"priority_label\": \"Medium\",\n                \"code\": \"ISS-002\",\n                \"due_window\": {\n                    \"start_date\": \"2025-10-16\",\n                    \"end_date\": \"2025-10-30\",\n                    \"is_overdue\": false,\n                    \"days_remaining\": 13,\n                    \"duration\": 14\n                },\n                \"project_id\": 1,\n                \"user_id\": 2,\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:09:14\"\n            },\n            {\n                \"id\": 3,\n                \"title\": \"Optimize Database Queries\",\n                \"formatted_title\": \"[ISS-003] Optimize Database Queries\",\n                \"description\": \"Improve performance by optimizing slow database queries\",\n                \"status\": \"resolved\",\n                \"status_label\": \"Resolved\",\n                \"priority\": \"low\",\n                \"priority_label\": \"Low\",\n                \"code\": \"ISS-003\",\n                \"due_window\": {\n                    \"start_date\": \"2025-10-06\",\n                    \"end_date\": \"2025-10-13\",\n                    \"is_overdue\": true,\n                    \"days_remaining\": -3,\n                    \"duration\": 7\n                },\n                \"project_id\": 1,\n                \"user_id\": 1,\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:09:14\"\n            }\n        ],\n        \"created_at\": \"2025-10-16 16:09:14\",\n        \"updated_at\": \"2025-10-16 16:09:14\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Create Project",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"New E-commerce Platform\",\n    \"description\": \"Building a modern e-commerce platform with advanced features\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/issue-tracker/projects",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"issue-tracker",
+								"projects"
+							]
+						},
+						"description": "Create a new project"
+					},
+					"response": [
+						{
+							"name": "Create Project",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"title\": \"New E-commerce Platform\",\n    \"description\": \"Building a modern e-commerce platform with advanced features\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/issue-tracker/projects",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"issue-tracker",
+										"projects"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:17:18 GMT"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:17:18 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.2.4"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "97"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status_code\": 201,\n    \"message\": \"Project created successfully\",\n    \"data\": {\n        \"id\": 3,\n        \"title\": \"New E-commerce Platform\",\n        \"description\": \"Building a modern e-commerce platform with advanced features\",\n        \"created_at\": \"2025-10-16 16:17:18\",\n        \"updated_at\": \"2025-10-16 16:17:18\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Update Project",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Updated Project Title\",\n    \"description\": \"Updated project description\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/issue-tracker/projects/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"issue-tracker",
+								"projects",
+								"1"
+							]
+						},
+						"description": "Update an existing project"
+					},
+					"response": [
+						{
+							"name": "Update Project",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"title\": \"Updated Project Title\",\n    \"description\": \"Updated project description\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/issue-tracker/projects/1",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"issue-tracker",
+										"projects",
+										"1"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:17:31 GMT"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:17:31 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.2.4"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "95"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status_code\": 200,\n    \"message\": \"Project updated successfully\",\n    \"data\": {\n        \"id\": 1,\n        \"title\": \"Updated Project Title\",\n        \"description\": \"Updated project description\",\n        \"created_at\": \"2025-10-16 16:09:14\",\n        \"updated_at\": \"2025-10-16 16:17:31\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Delete Project",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/issue-tracker/projects/3",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"issue-tracker",
+								"projects",
+								"3"
+							]
+						},
+						"description": "Delete a project (will cascade delete all related issues, comments, and labels)"
+					},
+					"response": [
+						{
+							"name": "Delete Project",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/issue-tracker/projects/3",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"issue-tracker",
+										"projects",
+										"3"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:17:38 GMT"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:17:38 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.2.4"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "99"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status_code\": 200,\n    \"message\": \"Project deleted successfully\",\n    \"data\": null\n}"
+						}
+					]
+				}
+			],
+			"description": "All endpoints related to Projects management"
+		},
+		{
+			"name": "Issues",
+			"item": [
+				{
+					"name": "Get All Issues",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/issue-tracker/issues",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"issue-tracker",
+								"issues"
+							]
+						},
+						"description": "Get all issues with details (comments count, labels, user, project)"
+					},
+					"response": [
+						{
+							"name": "Get All Issues",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/issue-tracker/issues",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"issue-tracker",
+										"issues"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:17:54 GMT"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:17:54 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.2.4"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "97"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status_code\": 200,\n    \"message\": \"Issues retrieved successfully\",\n    \"data\": [\n        {\n            \"id\": 1,\n            \"title\": \"Login Feature Not Working\",\n            \"formatted_title\": \"[ISS-001] Login Feature Not Working\",\n            \"description\": \"Users are unable to login using their email and password\",\n            \"status\": \"open\",\n            \"status_label\": \"Open\",\n            \"priority\": \"urgent\",\n            \"priority_label\": \"Urgent\",\n            \"code\": \"ISS-001\",\n            \"due_window\": {\n                \"start_date\": \"2025-10-16\",\n                \"end_date\": \"2025-10-23\",\n                \"is_overdue\": false,\n                \"days_remaining\": 6,\n                \"duration\": 7\n            },\n            \"project_id\": 1,\n            \"user_id\": 1,\n            \"project\": {\n                \"id\": 1,\n                \"title\": \"Updated Project Title\",\n                \"description\": \"Updated project description\",\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:17:31\"\n            },\n            \"user\": {\n                \"id\": 1,\n                \"name\": \"Ahmed Ali\",\n                \"email\": \"ahmed.ali@issuetracker.test\",\n                \"created_at\": \"2025-10-16 16:09:14\"\n            },\n            \"comments\": [\n                {\n                    \"id\": 1,\n                    \"content\": \"I am investigating this issue now\",\n                    \"user_id\": 1,\n                    \"issue_id\": 1,\n                    \"user\": {\n                        \"id\": 1,\n                        \"name\": \"Ahmed Ali\",\n                        \"email\": \"ahmed.ali@issuetracker.test\",\n                        \"created_at\": \"2025-10-16 16:09:14\"\n                    },\n                    \"created_at\": \"2025-10-16 16:09:14\",\n                    \"updated_at\": \"2025-10-16 16:09:14\"\n                },\n                {\n                    \"id\": 2,\n                    \"content\": \"Found the bug, it is in the authentication middleware\",\n                    \"user_id\": 1,\n                    \"issue_id\": 1,\n                    \"user\": {\n                        \"id\": 1,\n                        \"name\": \"Ahmed Ali\",\n                        \"email\": \"ahmed.ali@issuetracker.test\",\n                        \"created_at\": \"2025-10-16 16:09:14\"\n                    },\n                    \"created_at\": \"2025-10-16 16:09:14\",\n                    \"updated_at\": \"2025-10-16 16:09:14\"\n                }\n            ],\n            \"comments_count\": 2,\n            \"labels\": [\n                {\n                    \"id\": 1,\n                    \"title\": \"Bug\",\n                    \"issue_id\": 1,\n                    \"created_at\": \"2025-10-16 16:09:14\",\n                    \"updated_at\": \"2025-10-16 16:09:14\"\n                },\n                {\n                    \"id\": 2,\n                    \"title\": \"Critical\",\n                    \"issue_id\": 1,\n                    \"created_at\": \"2025-10-16 16:09:14\",\n                    \"updated_at\": \"2025-10-16 16:09:14\"\n                }\n            ],\n            \"created_at\": \"2025-10-16 16:09:14\",\n            \"updated_at\": \"2025-10-16 16:09:14\"\n        },\n        {\n            \"id\": 2,\n            \"title\": \"Add Push Notifications\",\n            \"formatted_title\": \"[ISS-002] Add Push Notifications\",\n            \"description\": \"Implement push notifications for new messages\",\n            \"status\": \"open\",\n            \"status_label\": \"Open\",\n            \"priority\": \"medium\",\n            \"priority_label\": \"Medium\",\n            \"code\": \"ISS-002\",\n            \"due_window\": {\n                \"start_date\": \"2025-10-16\",\n                \"end_date\": \"2025-10-30\",\n                \"is_overdue\": false,\n                \"days_remaining\": 13,\n                \"duration\": 14\n            },\n            \"project_id\": 1,\n            \"user_id\": 2,\n            \"project\": {\n                \"id\": 1,\n                \"title\": \"Updated Project Title\",\n                \"description\": \"Updated project description\",\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:17:31\"\n            },\n            \"user\": {\n                \"id\": 2,\n                \"name\": \"Sara Mohamed\",\n                \"email\": \"sara.mohamed@issuetracker.test\",\n                \"created_at\": \"2025-10-16 16:09:14\"\n            },\n            \"comments\": [\n                {\n                    \"id\": 3,\n                    \"content\": \"Need to discuss the notification design with the team\",\n                    \"user_id\": 2,\n                    \"issue_id\": 2,\n                    \"user\": {\n                        \"id\": 2,\n                        \"name\": \"Sara Mohamed\",\n                        \"email\": \"sara.mohamed@issuetracker.test\",\n                        \"created_at\": \"2025-10-16 16:09:14\"\n                    },\n                    \"created_at\": \"2025-10-16 16:09:14\",\n                    \"updated_at\": \"2025-10-16 16:09:14\"\n                }\n            ],\n            \"comments_count\": 1,\n            \"labels\": [\n                {\n                    \"id\": 3,\n                    \"title\": \"Feature\",\n                    \"issue_id\": 2,\n                    \"created_at\": \"2025-10-16 16:09:14\",\n                    \"updated_at\": \"2025-10-16 16:09:14\"\n                },\n                {\n                    \"id\": 4,\n                    \"title\": \"Enhancement\",\n                    \"issue_id\": 2,\n                    \"created_at\": \"2025-10-16 16:09:14\",\n                    \"updated_at\": \"2025-10-16 16:09:14\"\n                }\n            ],\n            \"created_at\": \"2025-10-16 16:09:14\",\n            \"updated_at\": \"2025-10-16 16:09:14\"\n        },\n        {\n            \"id\": 3,\n            \"title\": \"Optimize Database Queries\",\n            \"formatted_title\": \"[ISS-003] Optimize Database Queries\",\n            \"description\": \"Improve performance by optimizing slow database queries\",\n            \"status\": \"resolved\",\n            \"status_label\": \"Resolved\",\n            \"priority\": \"low\",\n            \"priority_label\": \"Low\",\n            \"code\": \"ISS-003\",\n            \"due_window\": {\n                \"start_date\": \"2025-10-06\",\n                \"end_date\": \"2025-10-13\",\n                \"is_overdue\": true,\n                \"days_remaining\": -3,\n                \"duration\": 7\n            },\n            \"project_id\": 1,\n            \"user_id\": 1,\n            \"project\": {\n                \"id\": 1,\n                \"title\": \"Updated Project Title\",\n                \"description\": \"Updated project description\",\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:17:31\"\n            },\n            \"user\": {\n                \"id\": 1,\n                \"name\": \"Ahmed Ali\",\n                \"email\": \"ahmed.ali@issuetracker.test\",\n                \"created_at\": \"2025-10-16 16:09:14\"\n            },\n            \"comments\": [\n                {\n                    \"id\": 4,\n                    \"content\": \"This has been completed and tested\",\n                    \"user_id\": 1,\n                    \"issue_id\": 3,\n                    \"user\": {\n                        \"id\": 1,\n                        \"name\": \"Ahmed Ali\",\n                        \"email\": \"ahmed.ali@issuetracker.test\",\n                        \"created_at\": \"2025-10-16 16:09:14\"\n                    },\n                    \"created_at\": \"2025-10-16 16:09:14\",\n                    \"updated_at\": \"2025-10-16 16:09:14\"\n                }\n            ],\n            \"comments_count\": 1,\n            \"labels\": [\n                {\n                    \"id\": 5,\n                    \"title\": \"Performance\",\n                    \"issue_id\": 3,\n                    \"created_at\": \"2025-10-16 16:09:14\",\n                    \"updated_at\": \"2025-10-16 16:09:14\"\n                }\n            ],\n            \"created_at\": \"2025-10-16 16:09:14\",\n            \"updated_at\": \"2025-10-16 16:09:14\"\n        },\n        {\n            \"id\": 4,\n            \"title\": \"Design New Homepage\",\n            \"formatted_title\": \"[ISS-004] Design New Homepage\",\n            \"description\": \"Create a modern and responsive homepage design\",\n            \"status\": \"open\",\n            \"status_label\": \"Open\",\n            \"priority\": \"urgent\",\n            \"priority_label\": \"Urgent\",\n            \"code\": \"ISS-004\",\n            \"due_window\": {\n                \"start_date\": \"2025-10-16\",\n                \"end_date\": \"2025-10-21\",\n                \"is_overdue\": false,\n                \"days_remaining\": 4,\n                \"duration\": 5\n            },\n            \"project_id\": 2,\n            \"user_id\": 3,\n            \"project\": {\n                \"id\": 2,\n                \"title\": \"Website Redesign\",\n                \"description\": \"Complete redesign of the company website\",\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:09:14\"\n            },\n            \"user\": {\n                \"id\": 3,\n                \"name\": \"Khaled Hassan\",\n                \"email\": \"khaled.hassan@issuetracker.test\",\n                \"created_at\": \"2025-10-16 16:09:14\"\n            },\n            \"comments\": [\n                {\n                    \"id\": 5,\n                    \"content\": \"Design mockups are ready for review\",\n                    \"user_id\": 3,\n                    \"issue_id\": 4,\n                    \"user\": {\n                        \"id\": 3,\n                        \"name\": \"Khaled Hassan\",\n                        \"email\": \"khaled.hassan@issuetracker.test\",\n                        \"created_at\": \"2025-10-16 16:09:14\"\n                    },\n                    \"created_at\": \"2025-10-16 16:09:14\",\n                    \"updated_at\": \"2025-10-16 16:09:14\"\n                }\n            ],\n            \"comments_count\": 1,\n            \"labels\": [\n                {\n                    \"id\": 6,\n                    \"title\": \"Design\",\n                    \"issue_id\": 4,\n                    \"created_at\": \"2025-10-16 16:09:14\",\n                    \"updated_at\": \"2025-10-16 16:09:14\"\n                },\n                {\n                    \"id\": 7,\n                    \"title\": \"UI/UX\",\n                    \"issue_id\": 4,\n                    \"created_at\": \"2025-10-16 16:09:14\",\n                    \"updated_at\": \"2025-10-16 16:09:14\"\n                }\n            ],\n            \"created_at\": \"2025-10-16 16:09:14\",\n            \"updated_at\": \"2025-10-16 16:09:14\"\n        },\n        {\n            \"id\": 5,\n            \"title\": \"Fix Responsive Issues\",\n            \"formatted_title\": \"[ISS-005] Fix Responsive Issues\",\n            \"description\": \"Fix mobile responsive issues on contact page\",\n            \"status\": \"closed\",\n            \"status_label\": \"Closed\",\n            \"priority\": \"medium\",\n            \"priority_label\": \"Medium\",\n            \"code\": \"ISS-005\",\n            \"project_id\": 2,\n            \"user_id\": 2,\n            \"project\": {\n                \"id\": 2,\n                \"title\": \"Website Redesign\",\n                \"description\": \"Complete redesign of the company website\",\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:09:14\"\n            },\n            \"user\": {\n                \"id\": 2,\n                \"name\": \"Sara Mohamed\",\n                \"email\": \"sara.mohamed@issuetracker.test\",\n                \"created_at\": \"2025-10-16 16:09:14\"\n            },\n            \"comments\": [],\n            \"comments_count\": 0,\n            \"labels\": [\n                {\n                    \"id\": 8,\n                    \"title\": \"Bug\",\n                    \"issue_id\": 5,\n                    \"created_at\": \"2025-10-16 16:09:14\",\n                    \"updated_at\": \"2025-10-16 16:09:14\"\n                },\n                {\n                    \"id\": 9,\n                    \"title\": \"Mobile\",\n                    \"issue_id\": 5,\n                    \"created_at\": \"2025-10-16 16:09:14\",\n                    \"updated_at\": \"2025-10-16 16:09:14\"\n                }\n            ],\n            \"created_at\": \"2025-10-16 16:09:14\",\n            \"updated_at\": \"2025-10-16 16:09:14\"\n        }\n    ]\n}"
+						}
+					]
+				},
+				{
+					"name": "Get Issue by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/issue-tracker/issues/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"issue-tracker",
+								"issues",
+								"1"
+							]
+						},
+						"description": "Get a specific issue with all related data"
+					},
+					"response": [
+						{
+							"name": "Get Issue by ID",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/issue-tracker/issues/1",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"issue-tracker",
+										"issues",
+										"1"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:18:02 GMT"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:18:02 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.2.4"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "96"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status_code\": 200,\n    \"message\": \"Issue retrieved successfully\",\n    \"data\": {\n        \"id\": 1,\n        \"title\": \"Login Feature Not Working\",\n        \"formatted_title\": \"[ISS-001] Login Feature Not Working\",\n        \"description\": \"Users are unable to login using their email and password\",\n        \"status\": \"open\",\n        \"status_label\": \"Open\",\n        \"priority\": \"urgent\",\n        \"priority_label\": \"Urgent\",\n        \"code\": \"ISS-001\",\n        \"due_window\": {\n            \"start_date\": \"2025-10-16\",\n            \"end_date\": \"2025-10-23\",\n            \"is_overdue\": false,\n            \"days_remaining\": 6,\n            \"duration\": 7\n        },\n        \"project_id\": 1,\n        \"user_id\": 1,\n        \"project\": {\n            \"id\": 1,\n            \"title\": \"Updated Project Title\",\n            \"description\": \"Updated project description\",\n            \"created_at\": \"2025-10-16 16:09:14\",\n            \"updated_at\": \"2025-10-16 16:17:31\"\n        },\n        \"user\": {\n            \"id\": 1,\n            \"name\": \"Ahmed Ali\",\n            \"email\": \"ahmed.ali@issuetracker.test\",\n            \"created_at\": \"2025-10-16 16:09:14\"\n        },\n        \"comments\": [\n            {\n                \"id\": 1,\n                \"content\": \"I am investigating this issue now\",\n                \"user_id\": 1,\n                \"issue_id\": 1,\n                \"user\": {\n                    \"id\": 1,\n                    \"name\": \"Ahmed Ali\",\n                    \"email\": \"ahmed.ali@issuetracker.test\",\n                    \"created_at\": \"2025-10-16 16:09:14\"\n                },\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:09:14\"\n            },\n            {\n                \"id\": 2,\n                \"content\": \"Found the bug, it is in the authentication middleware\",\n                \"user_id\": 1,\n                \"issue_id\": 1,\n                \"user\": {\n                    \"id\": 1,\n                    \"name\": \"Ahmed Ali\",\n                    \"email\": \"ahmed.ali@issuetracker.test\",\n                    \"created_at\": \"2025-10-16 16:09:14\"\n                },\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:09:14\"\n            }\n        ],\n        \"labels\": [\n            {\n                \"id\": 1,\n                \"title\": \"Bug\",\n                \"issue_id\": 1,\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:09:14\"\n            },\n            {\n                \"id\": 2,\n                \"title\": \"Critical\",\n                \"issue_id\": 1,\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:09:14\"\n            }\n        ],\n        \"created_at\": \"2025-10-16 16:09:14\",\n        \"updated_at\": \"2025-10-16 16:09:14\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Create Issue (Simple)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Shopping Cart Bug\",\n    \"description\": \"Items not adding to cart properly\",\n    \"status\": \"open\",\n    \"priority\": \"urgent\",\n    \"code\": \"bug-123\",\n    \"due_window\": {\n        \"start_date\": \"2025-10-17\",\n        \"end_date\": \"2025-10-24\"\n    },\n    \"project_id\": 1,\n    \"user_id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/issue-tracker/issues",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"issue-tracker",
+								"issues"
+							]
+						},
+						"description": "Create a simple issue without comments or labels"
+					},
+					"response": [
+						{
+							"name": "Create Issue (Simple)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"title\": \"Shopping Cart Bug\",\n    \"description\": \"Items not adding to cart properly\",\n    \"status\": \"open\",\n    \"priority\": \"urgent\",\n    \"code\": \"bug-123\",\n    \"due_window\": {\n        \"start_date\": \"2025-10-17\",\n        \"end_date\": \"2025-10-24\"\n    },\n    \"project_id\": 1,\n    \"user_id\": 1\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/issue-tracker/issues",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"issue-tracker",
+										"issues"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:18:12 GMT"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:18:12 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.2.4"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "95"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status_code\": 201,\n    \"message\": \"Issue created successfully\",\n    \"data\": {\n        \"id\": 6,\n        \"title\": \"Shopping Cart Bug\",\n        \"formatted_title\": \"[BUG-123] Shopping Cart Bug\",\n        \"description\": \"Items not adding to cart properly\",\n        \"status\": \"open\",\n        \"status_label\": \"Open\",\n        \"priority\": \"urgent\",\n        \"priority_label\": \"Urgent\",\n        \"code\": \"BUG-123\",\n        \"due_window\": {\n            \"start_date\": \"2025-10-17\",\n            \"end_date\": \"2025-10-24\",\n            \"is_overdue\": false,\n            \"days_remaining\": 7,\n            \"duration\": 7\n        },\n        \"project_id\": \"1\",\n        \"user_id\": \"1\",\n        \"comments\": [],\n        \"labels\": [],\n        \"created_at\": \"2025-10-16 16:18:11\",\n        \"updated_at\": \"2025-10-16 16:18:11\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Create Issue (With Transaction)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Payment Gateway Integration\",\n    \"description\": \"Integrate Stripe payment gateway\",\n    \"status\": \"open\",\n    \"priority\": \"urgent\",\n    \"code\": \"pay-789\",\n    \"due_window\": {\n        \"start_date\": \"2025-10-17\",\n        \"end_date\": \"2025-10-30\"\n    },\n    \"project_id\": 1,\n    \"user_id\": 1,\n    \"initial_comment\": \"This is a critical feature for the launch. Need to implement Stripe integration ASAP.\",\n    \"labels\": [\"Feature\", \"Payment\", \"Critical\", \"Backend\"]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/issue-tracker/issues",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"issue-tracker",
+								"issues"
+							]
+						},
+						"description": "Create issue with initial comment and labels (using Transaction). This demonstrates the transaction feature where Issue + Comment + Labels are created atomically."
+					},
+					"response": [
+						{
+							"name": "Create Issue (With Transaction)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"title\": \"Payment Gateway Integration\",\n    \"description\": \"Integrate Stripe payment gateway\",\n    \"status\": \"open\",\n    \"priority\": \"urgent\",\n    \"code\": \"pay-789\",\n    \"due_window\": {\n        \"start_date\": \"2025-10-17\",\n        \"end_date\": \"2025-10-30\"\n    },\n    \"project_id\": 1,\n    \"user_id\": 1,\n    \"initial_comment\": \"This is a critical feature for the launch. Need to implement Stripe integration ASAP.\",\n    \"labels\": [\"Feature\", \"Payment\", \"Critical\", \"Backend\"]\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/issue-tracker/issues",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"issue-tracker",
+										"issues"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:18:19 GMT"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:18:19 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.2.4"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "94"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status_code\": 201,\n    \"message\": \"Issue created successfully\",\n    \"data\": {\n        \"id\": 7,\n        \"title\": \"Payment Gateway Integration\",\n        \"formatted_title\": \"[PAY-789] Payment Gateway Integration\",\n        \"description\": \"Integrate Stripe payment gateway\",\n        \"status\": \"open\",\n        \"status_label\": \"Open\",\n        \"priority\": \"urgent\",\n        \"priority_label\": \"Urgent\",\n        \"code\": \"PAY-789\",\n        \"due_window\": {\n            \"start_date\": \"2025-10-17\",\n            \"end_date\": \"2025-10-30\",\n            \"is_overdue\": false,\n            \"days_remaining\": 13,\n            \"duration\": 13\n        },\n        \"project_id\": \"1\",\n        \"user_id\": \"1\",\n        \"comments\": [\n            {\n                \"id\": 6,\n                \"content\": \"This is a critical feature for the launch. Need to implement Stripe integration ASAP.\",\n                \"user_id\": 1,\n                \"issue_id\": 7,\n                \"created_at\": \"2025-10-16 16:18:19\",\n                \"updated_at\": \"2025-10-16 16:18:19\"\n            }\n        ],\n        \"labels\": [\n            {\n                \"id\": 10,\n                \"title\": \"Feature\",\n                \"issue_id\": 7,\n                \"created_at\": \"2025-10-16 16:18:19\",\n                \"updated_at\": \"2025-10-16 16:18:19\"\n            },\n            {\n                \"id\": 11,\n                \"title\": \"Payment\",\n                \"issue_id\": 7,\n                \"created_at\": \"2025-10-16 16:18:19\",\n                \"updated_at\": \"2025-10-16 16:18:19\"\n            },\n            {\n                \"id\": 12,\n                \"title\": \"Critical\",\n                \"issue_id\": 7,\n                \"created_at\": \"2025-10-16 16:18:19\",\n                \"updated_at\": \"2025-10-16 16:18:19\"\n            },\n            {\n                \"id\": 13,\n                \"title\": \"Backend\",\n                \"issue_id\": 7,\n                \"created_at\": \"2025-10-16 16:18:19\",\n                \"updated_at\": \"2025-10-16 16:18:19\"\n            }\n        ],\n        \"created_at\": \"2025-10-16 16:18:19\",\n        \"updated_at\": \"2025-10-16 16:18:19\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Update Issue",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Updated Issue Title\",\n    \"status\": \"resolved\",\n    \"priority\": \"medium\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/issue-tracker/issues/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"issue-tracker",
+								"issues",
+								"1"
+							]
+						},
+						"description": "Update an existing issue (partial update supported)"
+					},
+					"response": [
+						{
+							"name": "Update Issue",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"title\": \"Updated Issue Title\",\n    \"status\": \"resolved\",\n    \"priority\": \"medium\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/issue-tracker/issues/1",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"issue-tracker",
+										"issues",
+										"1"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:18:27 GMT"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:18:27 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.2.4"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "93"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status_code\": 200,\n    \"message\": \"Issue updated successfully\",\n    \"data\": {\n        \"id\": 1,\n        \"title\": \"Updated Issue Title\",\n        \"formatted_title\": \"[ISS-001] Updated Issue Title\",\n        \"description\": \"Users are unable to login using their email and password\",\n        \"status\": \"resolved\",\n        \"status_label\": \"Resolved\",\n        \"priority\": \"medium\",\n        \"priority_label\": \"Medium\",\n        \"code\": \"ISS-001\",\n        \"due_window\": {\n            \"start_date\": \"2025-10-16\",\n            \"end_date\": \"2025-10-23\",\n            \"is_overdue\": false,\n            \"days_remaining\": 6,\n            \"duration\": 7\n        },\n        \"project_id\": 1,\n        \"user_id\": 1,\n        \"project\": {\n            \"id\": 1,\n            \"title\": \"Updated Project Title\",\n            \"description\": \"Updated project description\",\n            \"created_at\": \"2025-10-16 16:09:14\",\n            \"updated_at\": \"2025-10-16 16:17:31\"\n        },\n        \"user\": {\n            \"id\": 1,\n            \"name\": \"Ahmed Ali\",\n            \"email\": \"ahmed.ali@issuetracker.test\",\n            \"created_at\": \"2025-10-16 16:09:14\"\n        },\n        \"comments\": [\n            {\n                \"id\": 1,\n                \"content\": \"I am investigating this issue now\",\n                \"user_id\": 1,\n                \"issue_id\": 1,\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:09:14\"\n            },\n            {\n                \"id\": 2,\n                \"content\": \"Found the bug, it is in the authentication middleware\",\n                \"user_id\": 1,\n                \"issue_id\": 1,\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:09:14\"\n            }\n        ],\n        \"labels\": [\n            {\n                \"id\": 1,\n                \"title\": \"Bug\",\n                \"issue_id\": 1,\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:09:14\"\n            },\n            {\n                \"id\": 2,\n                \"title\": \"Critical\",\n                \"issue_id\": 1,\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:09:14\"\n            }\n        ],\n        \"created_at\": \"2025-10-16 16:09:14\",\n        \"updated_at\": \"2025-10-16 16:18:27\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Delete Issue",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/issue-tracker/issues/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"issue-tracker",
+								"issues",
+								"1"
+							]
+						},
+						"description": "Delete an issue (will cascade delete related comments and labels)"
+					},
+					"response": [
+						{
+							"name": "Delete Issue",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/issue-tracker/issues/1",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"issue-tracker",
+										"issues",
+										"1"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:18:36 GMT"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:18:36 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.2.4"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "92"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status_code\": 200,\n    \"message\": \"Issue deleted successfully\",\n    \"data\": null\n}"
+						}
+					]
+				},
+				{
+					"name": "Get Open Issues by Project",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/issue-tracker/issues-open-by-project?project_id=1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"issue-tracker",
+								"issues-open-by-project"
+							],
+							"query": [
+								{
+									"key": "project_id",
+									"value": "1"
+								}
+							]
+						},
+						"description": "Get all open issues for a specific project (uses whereRelation)"
+					},
+					"response": [
+						{
+							"name": "Get Open Issues by Project",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/issue-tracker/issues-open-by-project?project_id=1",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"issue-tracker",
+										"issues-open-by-project"
+									],
+									"query": [
+										{
+											"key": "project_id",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:18:43 GMT"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:18:43 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.2.4"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "99"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status_code\": 200,\n    \"message\": \"Open issues retrieved successfully\",\n    \"data\": [\n        {\n            \"id\": 2,\n            \"title\": \"Add Push Notifications\",\n            \"formatted_title\": \"[ISS-002] Add Push Notifications\",\n            \"description\": \"Implement push notifications for new messages\",\n            \"status\": \"open\",\n            \"status_label\": \"Open\",\n            \"priority\": \"medium\",\n            \"priority_label\": \"Medium\",\n            \"code\": \"ISS-002\",\n            \"due_window\": {\n                \"start_date\": \"2025-10-16\",\n                \"end_date\": \"2025-10-30\",\n                \"is_overdue\": false,\n                \"days_remaining\": 13,\n                \"duration\": 14\n            },\n            \"project_id\": 1,\n            \"user_id\": 2,\n            \"project\": {\n                \"id\": 1,\n                \"title\": \"Updated Project Title\",\n                \"description\": \"Updated project description\",\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:17:31\"\n            },\n            \"user\": {\n                \"id\": 2,\n                \"name\": \"Sara Mohamed\",\n                \"email\": \"sara.mohamed@issuetracker.test\",\n                \"created_at\": \"2025-10-16 16:09:14\"\n            },\n            \"created_at\": \"2025-10-16 16:09:14\",\n            \"updated_at\": \"2025-10-16 16:09:14\"\n        },\n        {\n            \"id\": 6,\n            \"title\": \"Shopping Cart Bug\",\n            \"formatted_title\": \"[BUG-123] Shopping Cart Bug\",\n            \"description\": \"Items not adding to cart properly\",\n            \"status\": \"open\",\n            \"status_label\": \"Open\",\n            \"priority\": \"urgent\",\n            \"priority_label\": \"Urgent\",\n            \"code\": \"BUG-123\",\n            \"due_window\": {\n                \"start_date\": \"2025-10-17\",\n                \"end_date\": \"2025-10-24\",\n                \"is_overdue\": false,\n                \"days_remaining\": 7,\n                \"duration\": 7\n            },\n            \"project_id\": 1,\n            \"user_id\": 1,\n            \"project\": {\n                \"id\": 1,\n                \"title\": \"Updated Project Title\",\n                \"description\": \"Updated project description\",\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:17:31\"\n            },\n            \"user\": {\n                \"id\": 1,\n                \"name\": \"Ahmed Ali\",\n                \"email\": \"ahmed.ali@issuetracker.test\",\n                \"created_at\": \"2025-10-16 16:09:14\"\n            },\n            \"created_at\": \"2025-10-16 16:18:11\",\n            \"updated_at\": \"2025-10-16 16:18:11\"\n        },\n        {\n            \"id\": 7,\n            \"title\": \"Payment Gateway Integration\",\n            \"formatted_title\": \"[PAY-789] Payment Gateway Integration\",\n            \"description\": \"Integrate Stripe payment gateway\",\n            \"status\": \"open\",\n            \"status_label\": \"Open\",\n            \"priority\": \"urgent\",\n            \"priority_label\": \"Urgent\",\n            \"code\": \"PAY-789\",\n            \"due_window\": {\n                \"start_date\": \"2025-10-17\",\n                \"end_date\": \"2025-10-30\",\n                \"is_overdue\": false,\n                \"days_remaining\": 13,\n                \"duration\": 13\n            },\n            \"project_id\": 1,\n            \"user_id\": 1,\n            \"project\": {\n                \"id\": 1,\n                \"title\": \"Updated Project Title\",\n                \"description\": \"Updated project description\",\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:17:31\"\n            },\n            \"user\": {\n                \"id\": 1,\n                \"name\": \"Ahmed Ali\",\n                \"email\": \"ahmed.ali@issuetracker.test\",\n                \"created_at\": \"2025-10-16 16:09:14\"\n            },\n            \"created_at\": \"2025-10-16 16:18:19\",\n            \"updated_at\": \"2025-10-16 16:18:19\"\n        }\n    ]\n}"
+						}
+					]
+				},
+				{
+					"name": "Get Urgent Open Issues",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/issue-tracker/issues-urgent-open",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"issue-tracker",
+								"issues-urgent-open"
+							]
+						},
+						"description": "Get all urgent and open issues (uses Local Scopes: open() and urgent())"
+					},
+					"response": [
+						{
+							"name": "Get Urgent Open Issues",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/issue-tracker/issues-urgent-open",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"issue-tracker",
+										"issues-urgent-open"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:18:51 GMT"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:18:51 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.2.4"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "98"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status_code\": 200,\n    \"message\": \"Urgent open issues retrieved successfully\",\n    \"data\": [\n        {\n            \"id\": 4,\n            \"title\": \"Design New Homepage\",\n            \"formatted_title\": \"[ISS-004] Design New Homepage\",\n            \"description\": \"Create a modern and responsive homepage design\",\n            \"status\": \"open\",\n            \"status_label\": \"Open\",\n            \"priority\": \"urgent\",\n            \"priority_label\": \"Urgent\",\n            \"code\": \"ISS-004\",\n            \"due_window\": {\n                \"start_date\": \"2025-10-16\",\n                \"end_date\": \"2025-10-21\",\n                \"is_overdue\": false,\n                \"days_remaining\": 4,\n                \"duration\": 5\n            },\n            \"project_id\": 2,\n            \"user_id\": 3,\n            \"project\": {\n                \"id\": 2,\n                \"title\": \"Website Redesign\",\n                \"description\": \"Complete redesign of the company website\",\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:09:14\"\n            },\n            \"user\": {\n                \"id\": 3,\n                \"name\": \"Khaled Hassan\",\n                \"email\": \"khaled.hassan@issuetracker.test\",\n                \"created_at\": \"2025-10-16 16:09:14\"\n            },\n            \"created_at\": \"2025-10-16 16:09:14\",\n            \"updated_at\": \"2025-10-16 16:09:14\"\n        },\n        {\n            \"id\": 6,\n            \"title\": \"Shopping Cart Bug\",\n            \"formatted_title\": \"[BUG-123] Shopping Cart Bug\",\n            \"description\": \"Items not adding to cart properly\",\n            \"status\": \"open\",\n            \"status_label\": \"Open\",\n            \"priority\": \"urgent\",\n            \"priority_label\": \"Urgent\",\n            \"code\": \"BUG-123\",\n            \"due_window\": {\n                \"start_date\": \"2025-10-17\",\n                \"end_date\": \"2025-10-24\",\n                \"is_overdue\": false,\n                \"days_remaining\": 7,\n                \"duration\": 7\n            },\n            \"project_id\": 1,\n            \"user_id\": 1,\n            \"project\": {\n                \"id\": 1,\n                \"title\": \"Updated Project Title\",\n                \"description\": \"Updated project description\",\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:17:31\"\n            },\n            \"user\": {\n                \"id\": 1,\n                \"name\": \"Ahmed Ali\",\n                \"email\": \"ahmed.ali@issuetracker.test\",\n                \"created_at\": \"2025-10-16 16:09:14\"\n            },\n            \"created_at\": \"2025-10-16 16:18:11\",\n            \"updated_at\": \"2025-10-16 16:18:11\"\n        },\n        {\n            \"id\": 7,\n            \"title\": \"Payment Gateway Integration\",\n            \"formatted_title\": \"[PAY-789] Payment Gateway Integration\",\n            \"description\": \"Integrate Stripe payment gateway\",\n            \"status\": \"open\",\n            \"status_label\": \"Open\",\n            \"priority\": \"urgent\",\n            \"priority_label\": \"Urgent\",\n            \"code\": \"PAY-789\",\n            \"due_window\": {\n                \"start_date\": \"2025-10-17\",\n                \"end_date\": \"2025-10-30\",\n                \"is_overdue\": false,\n                \"days_remaining\": 13,\n                \"duration\": 13\n            },\n            \"project_id\": 1,\n            \"user_id\": 1,\n            \"project\": {\n                \"id\": 1,\n                \"title\": \"Updated Project Title\",\n                \"description\": \"Updated project description\",\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:17:31\"\n            },\n            \"user\": {\n                \"id\": 1,\n                \"name\": \"Ahmed Ali\",\n                \"email\": \"ahmed.ali@issuetracker.test\",\n                \"created_at\": \"2025-10-16 16:09:14\"\n            },\n            \"created_at\": \"2025-10-16 16:18:19\",\n            \"updated_at\": \"2025-10-16 16:18:19\"\n        }\n    ]\n}"
+						}
+					]
+				},
+				{
+					"name": "Get Completed Issues by User",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/issue-tracker/issues-completed-by-user",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"issue-tracker",
+								"issues-completed-by-user"
+							]
+						},
+						"description": "Get statistics of completed issues per user (uses withCount)"
+					},
+					"response": [
+						{
+							"name": "Get Completed Issues by User",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/issue-tracker/issues-completed-by-user",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"issue-tracker",
+										"issues-completed-by-user"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:19:00 GMT"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:19:00 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.2.4"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "97"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status_code\": 200,\n    \"message\": \"Completed issues count retrieved successfully\",\n    \"data\": [\n        {\n            \"id\": 1,\n            \"name\": \"Ahmed Ali\",\n            \"phone_number\": \"+201001234567\",\n            \"email\": \"ahmed.ali@issuetracker.test\",\n            \"birth_date\": null,\n            \"is_male\": null,\n            \"language\": \"en\",\n            \"avatar\": null,\n            \"active_notifications\": 1,\n            \"deactive_at\": null,\n            \"account_verified_at\": \"2025-10-16 16:09:14\",\n            \"deleted_at\": null,\n            \"created_at\": \"2025-10-16T16:09:14.000000Z\",\n            \"updated_at\": \"2025-10-16T16:09:14.000000Z\",\n            \"issues_count\": 1\n        },\n        {\n            \"id\": 2,\n            \"name\": \"Sara Mohamed\",\n            \"phone_number\": \"+201002345678\",\n            \"email\": \"sara.mohamed@issuetracker.test\",\n            \"birth_date\": null,\n            \"is_male\": null,\n            \"language\": \"ar\",\n            \"avatar\": null,\n            \"active_notifications\": 1,\n            \"deactive_at\": null,\n            \"account_verified_at\": \"2025-10-16 16:09:14\",\n            \"deleted_at\": null,\n            \"created_at\": \"2025-10-16T16:09:14.000000Z\",\n            \"updated_at\": \"2025-10-16T16:09:14.000000Z\",\n            \"issues_count\": 0\n        },\n        {\n            \"id\": 3,\n            \"name\": \"Khaled Hassan\",\n            \"phone_number\": \"+201003456789\",\n            \"email\": \"khaled.hassan@issuetracker.test\",\n            \"birth_date\": null,\n            \"is_male\": null,\n            \"language\": \"en\",\n            \"avatar\": null,\n            \"active_notifications\": 1,\n            \"deactive_at\": null,\n            \"account_verified_at\": \"2025-10-16 16:09:14\",\n            \"deleted_at\": null,\n            \"created_at\": \"2025-10-16T16:09:14.000000Z\",\n            \"updated_at\": \"2025-10-16T16:09:14.000000Z\",\n            \"issues_count\": 0\n        },\n        {\n            \"id\": 4,\n            \"name\": \"Fatima Nour\",\n            \"phone_number\": \"+201004567890\",\n            \"email\": \"fatima.nour@issuetracker.test\",\n            \"birth_date\": null,\n            \"is_male\": null,\n            \"language\": \"ar\",\n            \"avatar\": null,\n            \"active_notifications\": 1,\n            \"deactive_at\": null,\n            \"account_verified_at\": \"2025-10-16 16:09:14\",\n            \"deleted_at\": null,\n            \"created_at\": \"2025-10-16T16:09:14.000000Z\",\n            \"updated_at\": \"2025-10-16T16:09:14.000000Z\",\n            \"issues_count\": 0\n        },\n        {\n            \"id\": 5,\n            \"name\": \"Omar Youssef\",\n            \"phone_number\": \"+201005678901\",\n            \"email\": \"omar.youssef@issuetracker.test\",\n            \"birth_date\": null,\n            \"is_male\": null,\n            \"language\": \"en\",\n            \"avatar\": null,\n            \"active_notifications\": 1,\n            \"deactive_at\": null,\n            \"account_verified_at\": \"2025-10-16 16:09:14\",\n            \"deleted_at\": null,\n            \"created_at\": \"2025-10-16T16:09:14.000000Z\",\n            \"updated_at\": \"2025-10-16T16:09:14.000000Z\",\n            \"issues_count\": 0\n        }\n    ]\n}"
+						}
+					]
+				}
+			],
+			"description": "All endpoints related to Issues management (includes advanced Eloquent features)"
+		},
+		{
+			"name": "Labels",
+			"item": [
+				{
+					"name": "Get All Labels",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/issue-tracker/labels",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"issue-tracker",
+								"labels"
+							]
+						},
+						"description": "Get all labels"
+					},
+					"response": [
+						{
+							"name": "Get All Labels",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/issue-tracker/labels",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"issue-tracker",
+										"labels"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:19:13 GMT"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:19:13 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.2.4"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "96"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status_code\": 200,\n    \"message\": \"Labels retrieved successfully\",\n    \"data\": [\n        {\n            \"id\": 3,\n            \"title\": \"Feature\",\n            \"issue_id\": 2,\n            \"created_at\": \"2025-10-16 16:09:14\",\n            \"updated_at\": \"2025-10-16 16:09:14\"\n        },\n        {\n            \"id\": 4,\n            \"title\": \"Enhancement\",\n            \"issue_id\": 2,\n            \"created_at\": \"2025-10-16 16:09:14\",\n            \"updated_at\": \"2025-10-16 16:09:14\"\n        },\n        {\n            \"id\": 5,\n            \"title\": \"Performance\",\n            \"issue_id\": 3,\n            \"created_at\": \"2025-10-16 16:09:14\",\n            \"updated_at\": \"2025-10-16 16:09:14\"\n        },\n        {\n            \"id\": 6,\n            \"title\": \"Design\",\n            \"issue_id\": 4,\n            \"created_at\": \"2025-10-16 16:09:14\",\n            \"updated_at\": \"2025-10-16 16:09:14\"\n        },\n        {\n            \"id\": 7,\n            \"title\": \"UI/UX\",\n            \"issue_id\": 4,\n            \"created_at\": \"2025-10-16 16:09:14\",\n            \"updated_at\": \"2025-10-16 16:09:14\"\n        },\n        {\n            \"id\": 8,\n            \"title\": \"Bug\",\n            \"issue_id\": 5,\n            \"created_at\": \"2025-10-16 16:09:14\",\n            \"updated_at\": \"2025-10-16 16:09:14\"\n        },\n        {\n            \"id\": 9,\n            \"title\": \"Mobile\",\n            \"issue_id\": 5,\n            \"created_at\": \"2025-10-16 16:09:14\",\n            \"updated_at\": \"2025-10-16 16:09:14\"\n        },\n        {\n            \"id\": 10,\n            \"title\": \"Feature\",\n            \"issue_id\": 7,\n            \"created_at\": \"2025-10-16 16:18:19\",\n            \"updated_at\": \"2025-10-16 16:18:19\"\n        },\n        {\n            \"id\": 11,\n            \"title\": \"Payment\",\n            \"issue_id\": 7,\n            \"created_at\": \"2025-10-16 16:18:19\",\n            \"updated_at\": \"2025-10-16 16:18:19\"\n        },\n        {\n            \"id\": 12,\n            \"title\": \"Critical\",\n            \"issue_id\": 7,\n            \"created_at\": \"2025-10-16 16:18:19\",\n            \"updated_at\": \"2025-10-16 16:18:19\"\n        },\n        {\n            \"id\": 13,\n            \"title\": \"Backend\",\n            \"issue_id\": 7,\n            \"created_at\": \"2025-10-16 16:18:19\",\n            \"updated_at\": \"2025-10-16 16:18:19\"\n        }\n    ]\n}"
+						}
+					]
+				},
+				{
+					"name": "Get Label by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/issue-tracker/labels/3",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"issue-tracker",
+								"labels",
+								"3"
+							]
+						},
+						"description": "Get a specific label"
+					},
+					"response": [
+						{
+							"name": "Get Label by ID",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/issue-tracker/labels/3",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"issue-tracker",
+										"labels",
+										"3"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:19:28 GMT"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:19:28 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.2.4"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "94"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status_code\": 200,\n    \"message\": \"Label retrieved successfully\",\n    \"data\": {\n        \"id\": 3,\n        \"title\": \"Feature\",\n        \"issue_id\": 2,\n        \"created_at\": \"2025-10-16 16:09:14\",\n        \"updated_at\": \"2025-10-16 16:09:14\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Create Label",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Security\",\n    \"issue_id\": 3\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/issue-tracker/labels",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"issue-tracker",
+								"labels"
+							]
+						},
+						"description": "Create a new label for an issue"
+					},
+					"response": [
+						{
+							"name": "Create Label",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"title\": \"Security\",\n    \"issue_id\": 3\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/issue-tracker/labels",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"issue-tracker",
+										"labels"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:19:49 GMT"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:19:49 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.2.4"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "99"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status_code\": 201,\n    \"message\": \"Label created successfully\",\n    \"data\": {\n        \"id\": 14,\n        \"title\": \"Security\",\n        \"issue_id\": \"3\",\n        \"created_at\": \"2025-10-16 16:19:49\",\n        \"updated_at\": \"2025-10-16 16:19:49\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Update Label",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"High Priority\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/issue-tracker/labels/3",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"issue-tracker",
+								"labels",
+								"3"
+							]
+						},
+						"description": "Update an existing label"
+					},
+					"response": [
+						{
+							"name": "Update Label",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"title\": \"High Priority\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/issue-tracker/labels/3",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"issue-tracker",
+										"labels",
+										"3"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:20:13 GMT"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:20:13 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.2.4"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "97"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status_code\": 200,\n    \"message\": \"Label updated successfully\",\n    \"data\": {\n        \"id\": 3,\n        \"title\": \"High Priority\",\n        \"issue_id\": 2,\n        \"created_at\": \"2025-10-16 16:09:14\",\n        \"updated_at\": \"2025-10-16 16:20:13\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Delete Label",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/issue-tracker/labels/3",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"issue-tracker",
+								"labels",
+								"3"
+							]
+						},
+						"description": "Delete a label"
+					},
+					"response": [
+						{
+							"name": "Delete Label",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/issue-tracker/labels/3",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"issue-tracker",
+										"labels",
+										"3"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:20:28 GMT"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:20:28 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.2.4"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "95"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status_code\": 200,\n    \"message\": \"Label deleted successfully\",\n    \"data\": null\n}"
+						}
+					]
+				},
+				{
+					"name": "Get Labels by Issue",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/issue-tracker/labels-by-issue?issue_id=3",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"issue-tracker",
+								"labels-by-issue"
+							],
+							"query": [
+								{
+									"key": "issue_id",
+									"value": "3"
+								}
+							]
+						},
+						"description": "Get all labels for a specific issue"
+					},
+					"response": [
+						{
+							"name": "Get Labels by Issue",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/issue-tracker/labels-by-issue?issue_id=3",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"issue-tracker",
+										"labels-by-issue"
+									],
+									"query": [
+										{
+											"key": "issue_id",
+											"value": "3"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:20:41 GMT"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:20:41 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.2.4"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "93"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status_code\": 200,\n    \"message\": \"Labels retrieved successfully\",\n    \"data\": [\n        {\n            \"id\": 5,\n            \"title\": \"Performance\",\n            \"issue_id\": 3,\n            \"created_at\": \"2025-10-16 16:09:14\",\n            \"updated_at\": \"2025-10-16 16:09:14\"\n        },\n        {\n            \"id\": 14,\n            \"title\": \"Security\",\n            \"issue_id\": 3,\n            \"created_at\": \"2025-10-16 16:19:49\",\n            \"updated_at\": \"2025-10-16 16:19:49\"\n        }\n    ]\n}"
+						}
+					]
+				}
+			],
+			"description": "All endpoints related to Labels management"
+		},
+		{
+			"name": "Comments",
+			"item": [
+				{
+					"name": "Get All Comments",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/issue-tracker/comments",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"issue-tracker",
+								"comments"
+							]
+						},
+						"description": "Get all comments with user and issue information"
+					},
+					"response": [
+						{
+							"name": "Get All Comments",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/issue-tracker/comments",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"issue-tracker",
+										"comments"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:20:57 GMT"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:20:57 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.2.4"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "99"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status_code\": 200,\n    \"message\": \"Comments retrieved successfully\",\n    \"data\": [\n        {\n            \"id\": 3,\n            \"content\": \"Need to discuss the notification design with the team\",\n            \"user_id\": 2,\n            \"issue_id\": 2,\n            \"user\": {\n                \"id\": 2,\n                \"name\": \"Sara Mohamed\",\n                \"email\": \"sara.mohamed@issuetracker.test\",\n                \"created_at\": \"2025-10-16 16:09:14\"\n            },\n            \"issue\": {\n                \"id\": 2,\n                \"title\": \"Add Push Notifications\",\n                \"formatted_title\": \"[ISS-002] Add Push Notifications\",\n                \"description\": \"Implement push notifications for new messages\",\n                \"status\": \"open\",\n                \"status_label\": \"Open\",\n                \"priority\": \"medium\",\n                \"priority_label\": \"Medium\",\n                \"code\": \"ISS-002\",\n                \"due_window\": {\n                    \"start_date\": \"2025-10-16\",\n                    \"end_date\": \"2025-10-30\",\n                    \"is_overdue\": false,\n                    \"days_remaining\": 13,\n                    \"duration\": 14\n                },\n                \"project_id\": 1,\n                \"user_id\": 2,\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:09:14\"\n            },\n            \"created_at\": \"2025-10-16 16:09:14\",\n            \"updated_at\": \"2025-10-16 16:09:14\"\n        },\n        {\n            \"id\": 4,\n            \"content\": \"This has been completed and tested\",\n            \"user_id\": 1,\n            \"issue_id\": 3,\n            \"user\": {\n                \"id\": 1,\n                \"name\": \"Ahmed Ali\",\n                \"email\": \"ahmed.ali@issuetracker.test\",\n                \"created_at\": \"2025-10-16 16:09:14\"\n            },\n            \"issue\": {\n                \"id\": 3,\n                \"title\": \"Optimize Database Queries\",\n                \"formatted_title\": \"[ISS-003] Optimize Database Queries\",\n                \"description\": \"Improve performance by optimizing slow database queries\",\n                \"status\": \"resolved\",\n                \"status_label\": \"Resolved\",\n                \"priority\": \"low\",\n                \"priority_label\": \"Low\",\n                \"code\": \"ISS-003\",\n                \"due_window\": {\n                    \"start_date\": \"2025-10-06\",\n                    \"end_date\": \"2025-10-13\",\n                    \"is_overdue\": true,\n                    \"days_remaining\": -3,\n                    \"duration\": 7\n                },\n                \"project_id\": 1,\n                \"user_id\": 1,\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:09:14\"\n            },\n            \"created_at\": \"2025-10-16 16:09:14\",\n            \"updated_at\": \"2025-10-16 16:09:14\"\n        },\n        {\n            \"id\": 5,\n            \"content\": \"Design mockups are ready for review\",\n            \"user_id\": 3,\n            \"issue_id\": 4,\n            \"user\": {\n                \"id\": 3,\n                \"name\": \"Khaled Hassan\",\n                \"email\": \"khaled.hassan@issuetracker.test\",\n                \"created_at\": \"2025-10-16 16:09:14\"\n            },\n            \"issue\": {\n                \"id\": 4,\n                \"title\": \"Design New Homepage\",\n                \"formatted_title\": \"[ISS-004] Design New Homepage\",\n                \"description\": \"Create a modern and responsive homepage design\",\n                \"status\": \"open\",\n                \"status_label\": \"Open\",\n                \"priority\": \"urgent\",\n                \"priority_label\": \"Urgent\",\n                \"code\": \"ISS-004\",\n                \"due_window\": {\n                    \"start_date\": \"2025-10-16\",\n                    \"end_date\": \"2025-10-21\",\n                    \"is_overdue\": false,\n                    \"days_remaining\": 4,\n                    \"duration\": 5\n                },\n                \"project_id\": 2,\n                \"user_id\": 3,\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:09:14\"\n            },\n            \"created_at\": \"2025-10-16 16:09:14\",\n            \"updated_at\": \"2025-10-16 16:09:14\"\n        },\n        {\n            \"id\": 6,\n            \"content\": \"This is a critical feature for the launch. Need to implement Stripe integration ASAP.\",\n            \"user_id\": 1,\n            \"issue_id\": 7,\n            \"user\": {\n                \"id\": 1,\n                \"name\": \"Ahmed Ali\",\n                \"email\": \"ahmed.ali@issuetracker.test\",\n                \"created_at\": \"2025-10-16 16:09:14\"\n            },\n            \"issue\": {\n                \"id\": 7,\n                \"title\": \"Payment Gateway Integration\",\n                \"formatted_title\": \"[PAY-789] Payment Gateway Integration\",\n                \"description\": \"Integrate Stripe payment gateway\",\n                \"status\": \"open\",\n                \"status_label\": \"Open\",\n                \"priority\": \"urgent\",\n                \"priority_label\": \"Urgent\",\n                \"code\": \"PAY-789\",\n                \"due_window\": {\n                    \"start_date\": \"2025-10-17\",\n                    \"end_date\": \"2025-10-30\",\n                    \"is_overdue\": false,\n                    \"days_remaining\": 13,\n                    \"duration\": 13\n                },\n                \"project_id\": 1,\n                \"user_id\": 1,\n                \"created_at\": \"2025-10-16 16:18:19\",\n                \"updated_at\": \"2025-10-16 16:18:19\"\n            },\n            \"created_at\": \"2025-10-16 16:18:19\",\n            \"updated_at\": \"2025-10-16 16:18:19\"\n        }\n    ]\n}"
+						}
+					]
+				},
+				{
+					"name": "Get Comment by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/issue-tracker/comments/3",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"issue-tracker",
+								"comments",
+								"3"
+							]
+						},
+						"description": "Get a specific comment"
+					},
+					"response": [
+						{
+							"name": "Get Comment by ID",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/issue-tracker/comments/3",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"issue-tracker",
+										"comments",
+										"3"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:21:37 GMT"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:21:37 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.2.4"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "96"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status_code\": 200,\n    \"message\": \"Comment retrieved successfully\",\n    \"data\": {\n        \"id\": 3,\n        \"content\": \"Need to discuss the notification design with the team\",\n        \"user_id\": 2,\n        \"issue_id\": 2,\n        \"user\": {\n            \"id\": 2,\n            \"name\": \"Sara Mohamed\",\n            \"email\": \"sara.mohamed@issuetracker.test\",\n            \"created_at\": \"2025-10-16 16:09:14\"\n        },\n        \"issue\": {\n            \"id\": 2,\n            \"title\": \"Add Push Notifications\",\n            \"formatted_title\": \"[ISS-002] Add Push Notifications\",\n            \"description\": \"Implement push notifications for new messages\",\n            \"status\": \"open\",\n            \"status_label\": \"Open\",\n            \"priority\": \"medium\",\n            \"priority_label\": \"Medium\",\n            \"code\": \"ISS-002\",\n            \"due_window\": {\n                \"start_date\": \"2025-10-16\",\n                \"end_date\": \"2025-10-30\",\n                \"is_overdue\": false,\n                \"days_remaining\": 13,\n                \"duration\": 14\n            },\n            \"project_id\": 1,\n            \"user_id\": 2,\n            \"created_at\": \"2025-10-16 16:09:14\",\n            \"updated_at\": \"2025-10-16 16:09:14\"\n        },\n        \"created_at\": \"2025-10-16 16:09:14\",\n        \"updated_at\": \"2025-10-16 16:09:14\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Create Comment",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"content\": \"I found a solution for this issue. Will implement it today.\",\n    \"user_id\": 1,\n    \"issue_id\": 3\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/issue-tracker/comments",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"issue-tracker",
+								"comments"
+							]
+						},
+						"description": "Create a new comment on an issue"
+					},
+					"response": [
+						{
+							"name": "Create Comment",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"content\": \"I found a solution for this issue. Will implement it today.\",\n    \"user_id\": 1,\n    \"issue_id\": 3\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/issue-tracker/comments",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"issue-tracker",
+										"comments"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:22:00 GMT"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:22:00 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.2.4"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "99"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status_code\": 201,\n    \"message\": \"Comment created successfully\",\n    \"data\": {\n        \"id\": 7,\n        \"content\": \"I found a solution for this issue. Will implement it today.\",\n        \"user_id\": \"1\",\n        \"issue_id\": \"3\",\n        \"user\": {\n            \"id\": 1,\n            \"name\": \"Ahmed Ali\",\n            \"email\": \"ahmed.ali@issuetracker.test\",\n            \"created_at\": \"2025-10-16 16:09:14\"\n        },\n        \"created_at\": \"2025-10-16 16:22:00\",\n        \"updated_at\": \"2025-10-16 16:22:00\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Update Comment",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"content\": \"Updated comment text\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/issue-tracker/comments/3",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"issue-tracker",
+								"comments",
+								"3"
+							]
+						},
+						"description": "Update an existing comment"
+					},
+					"response": [
+						{
+							"name": "Update Comment",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"content\": \"Updated comment text\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/issue-tracker/comments/3",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"issue-tracker",
+										"comments",
+										"3"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:22:14 GMT"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:22:14 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.2.4"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "97"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status_code\": 200,\n    \"message\": \"Comment updated successfully\",\n    \"data\": {\n        \"id\": 3,\n        \"content\": \"Updated comment text\",\n        \"user_id\": 2,\n        \"issue_id\": 2,\n        \"user\": {\n            \"id\": 2,\n            \"name\": \"Sara Mohamed\",\n            \"email\": \"sara.mohamed@issuetracker.test\",\n            \"created_at\": \"2025-10-16 16:09:14\"\n        },\n        \"created_at\": \"2025-10-16 16:09:14\",\n        \"updated_at\": \"2025-10-16 16:22:14\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Delete Comment",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/issue-tracker/comments/3",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"issue-tracker",
+								"comments",
+								"3"
+							]
+						},
+						"description": "Delete a comment"
+					},
+					"response": [
+						{
+							"name": "Delete Comment",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/issue-tracker/comments/3",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"issue-tracker",
+										"comments",
+										"3"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:22:28 GMT"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:22:28 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.2.4"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "96"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status_code\": 200,\n    \"message\": \"Comment deleted successfully\",\n    \"data\": null\n}"
+						}
+					]
+				},
+				{
+					"name": "Get Comments by Issue",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/issue-tracker/comments-by-issue?issue_id=3",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"issue-tracker",
+								"comments-by-issue"
+							],
+							"query": [
+								{
+									"key": "issue_id",
+									"value": "3"
+								}
+							]
+						},
+						"description": "Get all comments for a specific issue"
+					},
+					"response": [
+						{
+							"name": "Get Comments by Issue",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/issue-tracker/comments-by-issue?issue_id=3",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"issue-tracker",
+										"comments-by-issue"
+									],
+									"query": [
+										{
+											"key": "issue_id",
+											"value": "3"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:22:45 GMT"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:22:45 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.2.4"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "94"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status_code\": 200,\n    \"message\": \"Comments retrieved successfully\",\n    \"data\": [\n        {\n            \"id\": 7,\n            \"content\": \"I found a solution for this issue. Will implement it today.\",\n            \"user_id\": 1,\n            \"issue_id\": 3,\n            \"user\": {\n                \"id\": 1,\n                \"name\": \"Ahmed Ali\",\n                \"email\": \"ahmed.ali@issuetracker.test\",\n                \"created_at\": \"2025-10-16 16:09:14\"\n            },\n            \"created_at\": \"2025-10-16 16:22:00\",\n            \"updated_at\": \"2025-10-16 16:22:00\"\n        },\n        {\n            \"id\": 4,\n            \"content\": \"This has been completed and tested\",\n            \"user_id\": 1,\n            \"issue_id\": 3,\n            \"user\": {\n                \"id\": 1,\n                \"name\": \"Ahmed Ali\",\n                \"email\": \"ahmed.ali@issuetracker.test\",\n                \"created_at\": \"2025-10-16 16:09:14\"\n            },\n            \"created_at\": \"2025-10-16 16:09:14\",\n            \"updated_at\": \"2025-10-16 16:09:14\"\n        }\n    ]\n}"
+						}
+					]
+				},
+				{
+					"name": "Get Comments by User",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/issue-tracker/comments-by-user?user_id=1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"issue-tracker",
+								"comments-by-user"
+							],
+							"query": [
+								{
+									"key": "user_id",
+									"value": "1"
+								}
+							]
+						},
+						"description": "Get all comments by a specific user"
+					},
+					"response": [
+						{
+							"name": "Get Comments by User",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/issue-tracker/comments-by-user?user_id=1",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"issue-tracker",
+										"comments-by-user"
+									],
+									"query": [
+										{
+											"key": "user_id",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:22:57 GMT"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:22:57 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.2.4"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "93"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status_code\": 200,\n    \"message\": \"Comments retrieved successfully\",\n    \"data\": [\n        {\n            \"id\": 7,\n            \"content\": \"I found a solution for this issue. Will implement it today.\",\n            \"user_id\": 1,\n            \"issue_id\": 3,\n            \"issue\": {\n                \"id\": 3,\n                \"title\": \"Optimize Database Queries\",\n                \"formatted_title\": \"[ISS-003] Optimize Database Queries\",\n                \"description\": \"Improve performance by optimizing slow database queries\",\n                \"status\": \"resolved\",\n                \"status_label\": \"Resolved\",\n                \"priority\": \"low\",\n                \"priority_label\": \"Low\",\n                \"code\": \"ISS-003\",\n                \"due_window\": {\n                    \"start_date\": \"2025-10-06\",\n                    \"end_date\": \"2025-10-13\",\n                    \"is_overdue\": true,\n                    \"days_remaining\": -3,\n                    \"duration\": 7\n                },\n                \"project_id\": 1,\n                \"user_id\": 1,\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:09:14\"\n            },\n            \"created_at\": \"2025-10-16 16:22:00\",\n            \"updated_at\": \"2025-10-16 16:22:00\"\n        },\n        {\n            \"id\": 6,\n            \"content\": \"This is a critical feature for the launch. Need to implement Stripe integration ASAP.\",\n            \"user_id\": 1,\n            \"issue_id\": 7,\n            \"issue\": {\n                \"id\": 7,\n                \"title\": \"Payment Gateway Integration\",\n                \"formatted_title\": \"[PAY-789] Payment Gateway Integration\",\n                \"description\": \"Integrate Stripe payment gateway\",\n                \"status\": \"open\",\n                \"status_label\": \"Open\",\n                \"priority\": \"urgent\",\n                \"priority_label\": \"Urgent\",\n                \"code\": \"PAY-789\",\n                \"due_window\": {\n                    \"start_date\": \"2025-10-17\",\n                    \"end_date\": \"2025-10-30\",\n                    \"is_overdue\": false,\n                    \"days_remaining\": 13,\n                    \"duration\": 13\n                },\n                \"project_id\": 1,\n                \"user_id\": 1,\n                \"created_at\": \"2025-10-16 16:18:19\",\n                \"updated_at\": \"2025-10-16 16:18:19\"\n            },\n            \"created_at\": \"2025-10-16 16:18:19\",\n            \"updated_at\": \"2025-10-16 16:18:19\"\n        },\n        {\n            \"id\": 4,\n            \"content\": \"This has been completed and tested\",\n            \"user_id\": 1,\n            \"issue_id\": 3,\n            \"issue\": {\n                \"id\": 3,\n                \"title\": \"Optimize Database Queries\",\n                \"formatted_title\": \"[ISS-003] Optimize Database Queries\",\n                \"description\": \"Improve performance by optimizing slow database queries\",\n                \"status\": \"resolved\",\n                \"status_label\": \"Resolved\",\n                \"priority\": \"low\",\n                \"priority_label\": \"Low\",\n                \"code\": \"ISS-003\",\n                \"due_window\": {\n                    \"start_date\": \"2025-10-06\",\n                    \"end_date\": \"2025-10-13\",\n                    \"is_overdue\": true,\n                    \"days_remaining\": -3,\n                    \"duration\": 7\n                },\n                \"project_id\": 1,\n                \"user_id\": 1,\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:09:14\"\n            },\n            \"created_at\": \"2025-10-16 16:09:14\",\n            \"updated_at\": \"2025-10-16 16:09:14\"\n        }\n    ]\n}"
+						}
+					]
+				}
+			],
+			"description": "All endpoints related to Comments management"
+		},
+		{
+			"name": "Testing Advanced Features",
+			"item": [
+				{
+					"name": "Test Mutator (lowercase code)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Test Mutator Feature\",\n    \"description\": \"This issue tests the code mutator\",\n    \"status\": \"open\",\n    \"priority\": \"low\",\n    \"code\": \"test-lowercase-456\",\n    \"project_id\": 1,\n    \"user_id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/issue-tracker/issues",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"issue-tracker",
+								"issues"
+							]
+						},
+						"description": "Test the Mutator: Send lowercase code 'test-lowercase-456' and it will be saved as 'TEST-LOWERCASE-456'. Check the response to see the code field."
+					},
+					"response": [
+						{
+							"name": "Test Mutator (lowercase code)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"title\": \"Test Mutator Feature\",\n    \"description\": \"This issue tests the code mutator\",\n    \"status\": \"open\",\n    \"priority\": \"low\",\n    \"code\": \"test-lowercase-456\",\n    \"project_id\": 1,\n    \"user_id\": 1\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/issue-tracker/issues",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"issue-tracker",
+										"issues"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:23:18 GMT"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:23:18 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.2.4"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "99"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status_code\": 201,\n    \"message\": \"Issue created successfully\",\n    \"data\": {\n        \"id\": 8,\n        \"title\": \"Test Mutator Feature\",\n        \"formatted_title\": \"[TEST-LOWERCASE-456] Test Mutator Feature\",\n        \"description\": \"This issue tests the code mutator\",\n        \"status\": \"open\",\n        \"status_label\": \"Open\",\n        \"priority\": \"low\",\n        \"priority_label\": \"Low\",\n        \"code\": \"TEST-LOWERCASE-456\",\n        \"project_id\": \"1\",\n        \"user_id\": \"1\",\n        \"comments\": [],\n        \"labels\": [],\n        \"created_at\": \"2025-10-16 16:23:18\",\n        \"updated_at\": \"2025-10-16 16:23:18\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Test Custom Cast (DueWindow)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Test Custom Cast\",\n    \"description\": \"Testing DueWindow custom cast\",\n    \"status\": \"open\",\n    \"priority\": \"medium\",\n    \"code\": \"CAST-TEST-001\",\n    \"due_window\": {\n        \"start_date\": \"2025-10-16\",\n        \"end_date\": \"2025-10-20\"\n    },\n    \"project_id\": 1,\n    \"user_id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/issue-tracker/issues",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"issue-tracker",
+								"issues"
+							]
+						},
+						"description": "Test Custom Cast: The due_window object will include calculated fields like is_overdue, days_remaining, and duration in the response."
+					},
+					"response": [
+						{
+							"name": "Test Custom Cast (DueWindow)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"title\": \"Test Custom Cast\",\n    \"description\": \"Testing DueWindow custom cast\",\n    \"status\": \"open\",\n    \"priority\": \"medium\",\n    \"code\": \"CAST-TEST-001\",\n    \"due_window\": {\n        \"start_date\": \"2025-10-16\",\n        \"end_date\": \"2025-10-20\"\n    },\n    \"project_id\": 1,\n    \"user_id\": 1\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/issue-tracker/issues",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"issue-tracker",
+										"issues"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:23:32 GMT"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:23:32 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.2.4"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "98"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status_code\": 201,\n    \"message\": \"Issue created successfully\",\n    \"data\": {\n        \"id\": 9,\n        \"title\": \"Test Custom Cast\",\n        \"formatted_title\": \"[CAST-TEST-001] Test Custom Cast\",\n        \"description\": \"Testing DueWindow custom cast\",\n        \"status\": \"open\",\n        \"status_label\": \"Open\",\n        \"priority\": \"medium\",\n        \"priority_label\": \"Medium\",\n        \"code\": \"CAST-TEST-001\",\n        \"due_window\": {\n            \"start_date\": \"2025-10-16\",\n            \"end_date\": \"2025-10-20\",\n            \"is_overdue\": false,\n            \"days_remaining\": 3,\n            \"duration\": 4\n        },\n        \"project_id\": \"1\",\n        \"user_id\": \"1\",\n        \"comments\": [],\n        \"labels\": [],\n        \"created_at\": \"2025-10-16 16:23:32\",\n        \"updated_at\": \"2025-10-16 16:23:32\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Test Local Scopes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/issue-tracker/issues-urgent-open",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"issue-tracker",
+								"issues-urgent-open"
+							]
+						},
+						"description": "Test Local Scopes: This endpoint uses both open() and urgent() scopes to filter issues."
+					},
+					"response": [
+						{
+							"name": "Test Local Scopes",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/issue-tracker/issues-urgent-open",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"issue-tracker",
+										"issues-urgent-open"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:23:49 GMT"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:23:49 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.2.4"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "97"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status_code\": 200,\n    \"message\": \"Urgent open issues retrieved successfully\",\n    \"data\": [\n        {\n            \"id\": 4,\n            \"title\": \"Design New Homepage\",\n            \"formatted_title\": \"[ISS-004] Design New Homepage\",\n            \"description\": \"Create a modern and responsive homepage design\",\n            \"status\": \"open\",\n            \"status_label\": \"Open\",\n            \"priority\": \"urgent\",\n            \"priority_label\": \"Urgent\",\n            \"code\": \"ISS-004\",\n            \"due_window\": {\n                \"start_date\": \"2025-10-16\",\n                \"end_date\": \"2025-10-21\",\n                \"is_overdue\": false,\n                \"days_remaining\": 4,\n                \"duration\": 5\n            },\n            \"project_id\": 2,\n            \"user_id\": 3,\n            \"project\": {\n                \"id\": 2,\n                \"title\": \"Website Redesign\",\n                \"description\": \"Complete redesign of the company website\",\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:09:14\"\n            },\n            \"user\": {\n                \"id\": 3,\n                \"name\": \"Khaled Hassan\",\n                \"email\": \"khaled.hassan@issuetracker.test\",\n                \"created_at\": \"2025-10-16 16:09:14\"\n            },\n            \"created_at\": \"2025-10-16 16:09:14\",\n            \"updated_at\": \"2025-10-16 16:09:14\"\n        },\n        {\n            \"id\": 6,\n            \"title\": \"Shopping Cart Bug\",\n            \"formatted_title\": \"[BUG-123] Shopping Cart Bug\",\n            \"description\": \"Items not adding to cart properly\",\n            \"status\": \"open\",\n            \"status_label\": \"Open\",\n            \"priority\": \"urgent\",\n            \"priority_label\": \"Urgent\",\n            \"code\": \"BUG-123\",\n            \"due_window\": {\n                \"start_date\": \"2025-10-17\",\n                \"end_date\": \"2025-10-24\",\n                \"is_overdue\": false,\n                \"days_remaining\": 7,\n                \"duration\": 7\n            },\n            \"project_id\": 1,\n            \"user_id\": 1,\n            \"project\": {\n                \"id\": 1,\n                \"title\": \"Updated Project Title\",\n                \"description\": \"Updated project description\",\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:17:31\"\n            },\n            \"user\": {\n                \"id\": 1,\n                \"name\": \"Ahmed Ali\",\n                \"email\": \"ahmed.ali@issuetracker.test\",\n                \"created_at\": \"2025-10-16 16:09:14\"\n            },\n            \"created_at\": \"2025-10-16 16:18:11\",\n            \"updated_at\": \"2025-10-16 16:18:11\"\n        },\n        {\n            \"id\": 7,\n            \"title\": \"Payment Gateway Integration\",\n            \"formatted_title\": \"[PAY-789] Payment Gateway Integration\",\n            \"description\": \"Integrate Stripe payment gateway\",\n            \"status\": \"open\",\n            \"status_label\": \"Open\",\n            \"priority\": \"urgent\",\n            \"priority_label\": \"Urgent\",\n            \"code\": \"PAY-789\",\n            \"due_window\": {\n                \"start_date\": \"2025-10-17\",\n                \"end_date\": \"2025-10-30\",\n                \"is_overdue\": false,\n                \"days_remaining\": 13,\n                \"duration\": 13\n            },\n            \"project_id\": 1,\n            \"user_id\": 1,\n            \"project\": {\n                \"id\": 1,\n                \"title\": \"Updated Project Title\",\n                \"description\": \"Updated project description\",\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:17:31\"\n            },\n            \"user\": {\n                \"id\": 1,\n                \"name\": \"Ahmed Ali\",\n                \"email\": \"ahmed.ali@issuetracker.test\",\n                \"created_at\": \"2025-10-16 16:09:14\"\n            },\n            \"created_at\": \"2025-10-16 16:18:19\",\n            \"updated_at\": \"2025-10-16 16:18:19\"\n        }\n    ]\n}"
+						}
+					]
+				},
+				{
+					"name": "Test whereRelation",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/issue-tracker/issues-open-by-project?project_id=1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"issue-tracker",
+								"issues-open-by-project"
+							],
+							"query": [
+								{
+									"key": "project_id",
+									"value": "1"
+								}
+							]
+						},
+						"description": "Test whereRelation: This endpoint uses whereRelation to query issues based on their project relationship."
+					},
+					"response": [
+						{
+							"name": "Test whereRelation",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/issue-tracker/issues-open-by-project?project_id=1",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"issue-tracker",
+										"issues-open-by-project"
+									],
+									"query": [
+										{
+											"key": "project_id",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:24:07 GMT"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:24:07 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.2.4"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "96"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status_code\": 200,\n    \"message\": \"Open issues retrieved successfully\",\n    \"data\": [\n        {\n            \"id\": 2,\n            \"title\": \"Add Push Notifications\",\n            \"formatted_title\": \"[ISS-002] Add Push Notifications\",\n            \"description\": \"Implement push notifications for new messages\",\n            \"status\": \"open\",\n            \"status_label\": \"Open\",\n            \"priority\": \"medium\",\n            \"priority_label\": \"Medium\",\n            \"code\": \"ISS-002\",\n            \"due_window\": {\n                \"start_date\": \"2025-10-16\",\n                \"end_date\": \"2025-10-30\",\n                \"is_overdue\": false,\n                \"days_remaining\": 13,\n                \"duration\": 14\n            },\n            \"project_id\": 1,\n            \"user_id\": 2,\n            \"project\": {\n                \"id\": 1,\n                \"title\": \"Updated Project Title\",\n                \"description\": \"Updated project description\",\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:17:31\"\n            },\n            \"user\": {\n                \"id\": 2,\n                \"name\": \"Sara Mohamed\",\n                \"email\": \"sara.mohamed@issuetracker.test\",\n                \"created_at\": \"2025-10-16 16:09:14\"\n            },\n            \"created_at\": \"2025-10-16 16:09:14\",\n            \"updated_at\": \"2025-10-16 16:09:14\"\n        },\n        {\n            \"id\": 6,\n            \"title\": \"Shopping Cart Bug\",\n            \"formatted_title\": \"[BUG-123] Shopping Cart Bug\",\n            \"description\": \"Items not adding to cart properly\",\n            \"status\": \"open\",\n            \"status_label\": \"Open\",\n            \"priority\": \"urgent\",\n            \"priority_label\": \"Urgent\",\n            \"code\": \"BUG-123\",\n            \"due_window\": {\n                \"start_date\": \"2025-10-17\",\n                \"end_date\": \"2025-10-24\",\n                \"is_overdue\": false,\n                \"days_remaining\": 7,\n                \"duration\": 7\n            },\n            \"project_id\": 1,\n            \"user_id\": 1,\n            \"project\": {\n                \"id\": 1,\n                \"title\": \"Updated Project Title\",\n                \"description\": \"Updated project description\",\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:17:31\"\n            },\n            \"user\": {\n                \"id\": 1,\n                \"name\": \"Ahmed Ali\",\n                \"email\": \"ahmed.ali@issuetracker.test\",\n                \"created_at\": \"2025-10-16 16:09:14\"\n            },\n            \"created_at\": \"2025-10-16 16:18:11\",\n            \"updated_at\": \"2025-10-16 16:18:11\"\n        },\n        {\n            \"id\": 7,\n            \"title\": \"Payment Gateway Integration\",\n            \"formatted_title\": \"[PAY-789] Payment Gateway Integration\",\n            \"description\": \"Integrate Stripe payment gateway\",\n            \"status\": \"open\",\n            \"status_label\": \"Open\",\n            \"priority\": \"urgent\",\n            \"priority_label\": \"Urgent\",\n            \"code\": \"PAY-789\",\n            \"due_window\": {\n                \"start_date\": \"2025-10-17\",\n                \"end_date\": \"2025-10-30\",\n                \"is_overdue\": false,\n                \"days_remaining\": 13,\n                \"duration\": 13\n            },\n            \"project_id\": 1,\n            \"user_id\": 1,\n            \"project\": {\n                \"id\": 1,\n                \"title\": \"Updated Project Title\",\n                \"description\": \"Updated project description\",\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:17:31\"\n            },\n            \"user\": {\n                \"id\": 1,\n                \"name\": \"Ahmed Ali\",\n                \"email\": \"ahmed.ali@issuetracker.test\",\n                \"created_at\": \"2025-10-16 16:09:14\"\n            },\n            \"created_at\": \"2025-10-16 16:18:19\",\n            \"updated_at\": \"2025-10-16 16:18:19\"\n        },\n        {\n            \"id\": 8,\n            \"title\": \"Test Mutator Feature\",\n            \"formatted_title\": \"[TEST-LOWERCASE-456] Test Mutator Feature\",\n            \"description\": \"This issue tests the code mutator\",\n            \"status\": \"open\",\n            \"status_label\": \"Open\",\n            \"priority\": \"low\",\n            \"priority_label\": \"Low\",\n            \"code\": \"TEST-LOWERCASE-456\",\n            \"project_id\": 1,\n            \"user_id\": 1,\n            \"project\": {\n                \"id\": 1,\n                \"title\": \"Updated Project Title\",\n                \"description\": \"Updated project description\",\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:17:31\"\n            },\n            \"user\": {\n                \"id\": 1,\n                \"name\": \"Ahmed Ali\",\n                \"email\": \"ahmed.ali@issuetracker.test\",\n                \"created_at\": \"2025-10-16 16:09:14\"\n            },\n            \"created_at\": \"2025-10-16 16:23:18\",\n            \"updated_at\": \"2025-10-16 16:23:18\"\n        },\n        {\n            \"id\": 9,\n            \"title\": \"Test Custom Cast\",\n            \"formatted_title\": \"[CAST-TEST-001] Test Custom Cast\",\n            \"description\": \"Testing DueWindow custom cast\",\n            \"status\": \"open\",\n            \"status_label\": \"Open\",\n            \"priority\": \"medium\",\n            \"priority_label\": \"Medium\",\n            \"code\": \"CAST-TEST-001\",\n            \"due_window\": {\n                \"start_date\": \"2025-10-16\",\n                \"end_date\": \"2025-10-20\",\n                \"is_overdue\": false,\n                \"days_remaining\": 3,\n                \"duration\": 4\n            },\n            \"project_id\": 1,\n            \"user_id\": 1,\n            \"project\": {\n                \"id\": 1,\n                \"title\": \"Updated Project Title\",\n                \"description\": \"Updated project description\",\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:17:31\"\n            },\n            \"user\": {\n                \"id\": 1,\n                \"name\": \"Ahmed Ali\",\n                \"email\": \"ahmed.ali@issuetracker.test\",\n                \"created_at\": \"2025-10-16 16:09:14\"\n            },\n            \"created_at\": \"2025-10-16 16:23:32\",\n            \"updated_at\": \"2025-10-16 16:23:32\"\n        }\n    ]\n}"
+						}
+					]
+				},
+				{
+					"name": "Test withCount",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/issue-tracker/issues",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"issue-tracker",
+								"issues"
+							]
+						},
+						"description": "Test withCount: The response will include 'comments_count' for each issue, demonstrating the withCount feature."
+					},
+					"response": [
+						{
+							"name": "Test withCount",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/issue-tracker/issues",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"issue-tracker",
+										"issues"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:24:20 GMT"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:24:20 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.2.4"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "99"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status_code\": 200,\n    \"message\": \"Issues retrieved successfully\",\n    \"data\": [\n        {\n            \"id\": 2,\n            \"title\": \"Add Push Notifications\",\n            \"formatted_title\": \"[ISS-002] Add Push Notifications\",\n            \"description\": \"Implement push notifications for new messages\",\n            \"status\": \"open\",\n            \"status_label\": \"Open\",\n            \"priority\": \"medium\",\n            \"priority_label\": \"Medium\",\n            \"code\": \"ISS-002\",\n            \"due_window\": {\n                \"start_date\": \"2025-10-16\",\n                \"end_date\": \"2025-10-30\",\n                \"is_overdue\": false,\n                \"days_remaining\": 13,\n                \"duration\": 14\n            },\n            \"project_id\": 1,\n            \"user_id\": 2,\n            \"project\": {\n                \"id\": 1,\n                \"title\": \"Updated Project Title\",\n                \"description\": \"Updated project description\",\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:17:31\"\n            },\n            \"user\": {\n                \"id\": 2,\n                \"name\": \"Sara Mohamed\",\n                \"email\": \"sara.mohamed@issuetracker.test\",\n                \"created_at\": \"2025-10-16 16:09:14\"\n            },\n            \"comments\": [],\n            \"comments_count\": 0,\n            \"labels\": [\n                {\n                    \"id\": 4,\n                    \"title\": \"Enhancement\",\n                    \"issue_id\": 2,\n                    \"created_at\": \"2025-10-16 16:09:14\",\n                    \"updated_at\": \"2025-10-16 16:09:14\"\n                }\n            ],\n            \"created_at\": \"2025-10-16 16:09:14\",\n            \"updated_at\": \"2025-10-16 16:09:14\"\n        },\n        {\n            \"id\": 3,\n            \"title\": \"Optimize Database Queries\",\n            \"formatted_title\": \"[ISS-003] Optimize Database Queries\",\n            \"description\": \"Improve performance by optimizing slow database queries\",\n            \"status\": \"resolved\",\n            \"status_label\": \"Resolved\",\n            \"priority\": \"low\",\n            \"priority_label\": \"Low\",\n            \"code\": \"ISS-003\",\n            \"due_window\": {\n                \"start_date\": \"2025-10-06\",\n                \"end_date\": \"2025-10-13\",\n                \"is_overdue\": true,\n                \"days_remaining\": -3,\n                \"duration\": 7\n            },\n            \"project_id\": 1,\n            \"user_id\": 1,\n            \"project\": {\n                \"id\": 1,\n                \"title\": \"Updated Project Title\",\n                \"description\": \"Updated project description\",\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:17:31\"\n            },\n            \"user\": {\n                \"id\": 1,\n                \"name\": \"Ahmed Ali\",\n                \"email\": \"ahmed.ali@issuetracker.test\",\n                \"created_at\": \"2025-10-16 16:09:14\"\n            },\n            \"comments\": [\n                {\n                    \"id\": 4,\n                    \"content\": \"This has been completed and tested\",\n                    \"user_id\": 1,\n                    \"issue_id\": 3,\n                    \"user\": {\n                        \"id\": 1,\n                        \"name\": \"Ahmed Ali\",\n                        \"email\": \"ahmed.ali@issuetracker.test\",\n                        \"created_at\": \"2025-10-16 16:09:14\"\n                    },\n                    \"created_at\": \"2025-10-16 16:09:14\",\n                    \"updated_at\": \"2025-10-16 16:09:14\"\n                },\n                {\n                    \"id\": 7,\n                    \"content\": \"I found a solution for this issue. Will implement it today.\",\n                    \"user_id\": 1,\n                    \"issue_id\": 3,\n                    \"user\": {\n                        \"id\": 1,\n                        \"name\": \"Ahmed Ali\",\n                        \"email\": \"ahmed.ali@issuetracker.test\",\n                        \"created_at\": \"2025-10-16 16:09:14\"\n                    },\n                    \"created_at\": \"2025-10-16 16:22:00\",\n                    \"updated_at\": \"2025-10-16 16:22:00\"\n                }\n            ],\n            \"comments_count\": 2,\n            \"labels\": [\n                {\n                    \"id\": 5,\n                    \"title\": \"Performance\",\n                    \"issue_id\": 3,\n                    \"created_at\": \"2025-10-16 16:09:14\",\n                    \"updated_at\": \"2025-10-16 16:09:14\"\n                },\n                {\n                    \"id\": 14,\n                    \"title\": \"Security\",\n                    \"issue_id\": 3,\n                    \"created_at\": \"2025-10-16 16:19:49\",\n                    \"updated_at\": \"2025-10-16 16:19:49\"\n                }\n            ],\n            \"created_at\": \"2025-10-16 16:09:14\",\n            \"updated_at\": \"2025-10-16 16:09:14\"\n        },\n        {\n            \"id\": 4,\n            \"title\": \"Design New Homepage\",\n            \"formatted_title\": \"[ISS-004] Design New Homepage\",\n            \"description\": \"Create a modern and responsive homepage design\",\n            \"status\": \"open\",\n            \"status_label\": \"Open\",\n            \"priority\": \"urgent\",\n            \"priority_label\": \"Urgent\",\n            \"code\": \"ISS-004\",\n            \"due_window\": {\n                \"start_date\": \"2025-10-16\",\n                \"end_date\": \"2025-10-21\",\n                \"is_overdue\": false,\n                \"days_remaining\": 4,\n                \"duration\": 5\n            },\n            \"project_id\": 2,\n            \"user_id\": 3,\n            \"project\": {\n                \"id\": 2,\n                \"title\": \"Website Redesign\",\n                \"description\": \"Complete redesign of the company website\",\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:09:14\"\n            },\n            \"user\": {\n                \"id\": 3,\n                \"name\": \"Khaled Hassan\",\n                \"email\": \"khaled.hassan@issuetracker.test\",\n                \"created_at\": \"2025-10-16 16:09:14\"\n            },\n            \"comments\": [\n                {\n                    \"id\": 5,\n                    \"content\": \"Design mockups are ready for review\",\n                    \"user_id\": 3,\n                    \"issue_id\": 4,\n                    \"user\": {\n                        \"id\": 3,\n                        \"name\": \"Khaled Hassan\",\n                        \"email\": \"khaled.hassan@issuetracker.test\",\n                        \"created_at\": \"2025-10-16 16:09:14\"\n                    },\n                    \"created_at\": \"2025-10-16 16:09:14\",\n                    \"updated_at\": \"2025-10-16 16:09:14\"\n                }\n            ],\n            \"comments_count\": 1,\n            \"labels\": [\n                {\n                    \"id\": 6,\n                    \"title\": \"Design\",\n                    \"issue_id\": 4,\n                    \"created_at\": \"2025-10-16 16:09:14\",\n                    \"updated_at\": \"2025-10-16 16:09:14\"\n                },\n                {\n                    \"id\": 7,\n                    \"title\": \"UI/UX\",\n                    \"issue_id\": 4,\n                    \"created_at\": \"2025-10-16 16:09:14\",\n                    \"updated_at\": \"2025-10-16 16:09:14\"\n                }\n            ],\n            \"created_at\": \"2025-10-16 16:09:14\",\n            \"updated_at\": \"2025-10-16 16:09:14\"\n        },\n        {\n            \"id\": 5,\n            \"title\": \"Fix Responsive Issues\",\n            \"formatted_title\": \"[ISS-005] Fix Responsive Issues\",\n            \"description\": \"Fix mobile responsive issues on contact page\",\n            \"status\": \"closed\",\n            \"status_label\": \"Closed\",\n            \"priority\": \"medium\",\n            \"priority_label\": \"Medium\",\n            \"code\": \"ISS-005\",\n            \"project_id\": 2,\n            \"user_id\": 2,\n            \"project\": {\n                \"id\": 2,\n                \"title\": \"Website Redesign\",\n                \"description\": \"Complete redesign of the company website\",\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:09:14\"\n            },\n            \"user\": {\n                \"id\": 2,\n                \"name\": \"Sara Mohamed\",\n                \"email\": \"sara.mohamed@issuetracker.test\",\n                \"created_at\": \"2025-10-16 16:09:14\"\n            },\n            \"comments\": [],\n            \"comments_count\": 0,\n            \"labels\": [\n                {\n                    \"id\": 8,\n                    \"title\": \"Bug\",\n                    \"issue_id\": 5,\n                    \"created_at\": \"2025-10-16 16:09:14\",\n                    \"updated_at\": \"2025-10-16 16:09:14\"\n                },\n                {\n                    \"id\": 9,\n                    \"title\": \"Mobile\",\n                    \"issue_id\": 5,\n                    \"created_at\": \"2025-10-16 16:09:14\",\n                    \"updated_at\": \"2025-10-16 16:09:14\"\n                }\n            ],\n            \"created_at\": \"2025-10-16 16:09:14\",\n            \"updated_at\": \"2025-10-16 16:09:14\"\n        },\n        {\n            \"id\": 6,\n            \"title\": \"Shopping Cart Bug\",\n            \"formatted_title\": \"[BUG-123] Shopping Cart Bug\",\n            \"description\": \"Items not adding to cart properly\",\n            \"status\": \"open\",\n            \"status_label\": \"Open\",\n            \"priority\": \"urgent\",\n            \"priority_label\": \"Urgent\",\n            \"code\": \"BUG-123\",\n            \"due_window\": {\n                \"start_date\": \"2025-10-17\",\n                \"end_date\": \"2025-10-24\",\n                \"is_overdue\": false,\n                \"days_remaining\": 7,\n                \"duration\": 7\n            },\n            \"project_id\": 1,\n            \"user_id\": 1,\n            \"project\": {\n                \"id\": 1,\n                \"title\": \"Updated Project Title\",\n                \"description\": \"Updated project description\",\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:17:31\"\n            },\n            \"user\": {\n                \"id\": 1,\n                \"name\": \"Ahmed Ali\",\n                \"email\": \"ahmed.ali@issuetracker.test\",\n                \"created_at\": \"2025-10-16 16:09:14\"\n            },\n            \"comments\": [],\n            \"comments_count\": 0,\n            \"labels\": [],\n            \"created_at\": \"2025-10-16 16:18:11\",\n            \"updated_at\": \"2025-10-16 16:18:11\"\n        },\n        {\n            \"id\": 7,\n            \"title\": \"Payment Gateway Integration\",\n            \"formatted_title\": \"[PAY-789] Payment Gateway Integration\",\n            \"description\": \"Integrate Stripe payment gateway\",\n            \"status\": \"open\",\n            \"status_label\": \"Open\",\n            \"priority\": \"urgent\",\n            \"priority_label\": \"Urgent\",\n            \"code\": \"PAY-789\",\n            \"due_window\": {\n                \"start_date\": \"2025-10-17\",\n                \"end_date\": \"2025-10-30\",\n                \"is_overdue\": false,\n                \"days_remaining\": 13,\n                \"duration\": 13\n            },\n            \"project_id\": 1,\n            \"user_id\": 1,\n            \"project\": {\n                \"id\": 1,\n                \"title\": \"Updated Project Title\",\n                \"description\": \"Updated project description\",\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:17:31\"\n            },\n            \"user\": {\n                \"id\": 1,\n                \"name\": \"Ahmed Ali\",\n                \"email\": \"ahmed.ali@issuetracker.test\",\n                \"created_at\": \"2025-10-16 16:09:14\"\n            },\n            \"comments\": [\n                {\n                    \"id\": 6,\n                    \"content\": \"This is a critical feature for the launch. Need to implement Stripe integration ASAP.\",\n                    \"user_id\": 1,\n                    \"issue_id\": 7,\n                    \"user\": {\n                        \"id\": 1,\n                        \"name\": \"Ahmed Ali\",\n                        \"email\": \"ahmed.ali@issuetracker.test\",\n                        \"created_at\": \"2025-10-16 16:09:14\"\n                    },\n                    \"created_at\": \"2025-10-16 16:18:19\",\n                    \"updated_at\": \"2025-10-16 16:18:19\"\n                }\n            ],\n            \"comments_count\": 1,\n            \"labels\": [\n                {\n                    \"id\": 10,\n                    \"title\": \"Feature\",\n                    \"issue_id\": 7,\n                    \"created_at\": \"2025-10-16 16:18:19\",\n                    \"updated_at\": \"2025-10-16 16:18:19\"\n                },\n                {\n                    \"id\": 11,\n                    \"title\": \"Payment\",\n                    \"issue_id\": 7,\n                    \"created_at\": \"2025-10-16 16:18:19\",\n                    \"updated_at\": \"2025-10-16 16:18:19\"\n                },\n                {\n                    \"id\": 12,\n                    \"title\": \"Critical\",\n                    \"issue_id\": 7,\n                    \"created_at\": \"2025-10-16 16:18:19\",\n                    \"updated_at\": \"2025-10-16 16:18:19\"\n                },\n                {\n                    \"id\": 13,\n                    \"title\": \"Backend\",\n                    \"issue_id\": 7,\n                    \"created_at\": \"2025-10-16 16:18:19\",\n                    \"updated_at\": \"2025-10-16 16:18:19\"\n                }\n            ],\n            \"created_at\": \"2025-10-16 16:18:19\",\n            \"updated_at\": \"2025-10-16 16:18:19\"\n        },\n        {\n            \"id\": 8,\n            \"title\": \"Test Mutator Feature\",\n            \"formatted_title\": \"[TEST-LOWERCASE-456] Test Mutator Feature\",\n            \"description\": \"This issue tests the code mutator\",\n            \"status\": \"open\",\n            \"status_label\": \"Open\",\n            \"priority\": \"low\",\n            \"priority_label\": \"Low\",\n            \"code\": \"TEST-LOWERCASE-456\",\n            \"project_id\": 1,\n            \"user_id\": 1,\n            \"project\": {\n                \"id\": 1,\n                \"title\": \"Updated Project Title\",\n                \"description\": \"Updated project description\",\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:17:31\"\n            },\n            \"user\": {\n                \"id\": 1,\n                \"name\": \"Ahmed Ali\",\n                \"email\": \"ahmed.ali@issuetracker.test\",\n                \"created_at\": \"2025-10-16 16:09:14\"\n            },\n            \"comments\": [],\n            \"comments_count\": 0,\n            \"labels\": [],\n            \"created_at\": \"2025-10-16 16:23:18\",\n            \"updated_at\": \"2025-10-16 16:23:18\"\n        },\n        {\n            \"id\": 9,\n            \"title\": \"Test Custom Cast\",\n            \"formatted_title\": \"[CAST-TEST-001] Test Custom Cast\",\n            \"description\": \"Testing DueWindow custom cast\",\n            \"status\": \"open\",\n            \"status_label\": \"Open\",\n            \"priority\": \"medium\",\n            \"priority_label\": \"Medium\",\n            \"code\": \"CAST-TEST-001\",\n            \"due_window\": {\n                \"start_date\": \"2025-10-16\",\n                \"end_date\": \"2025-10-20\",\n                \"is_overdue\": false,\n                \"days_remaining\": 3,\n                \"duration\": 4\n            },\n            \"project_id\": 1,\n            \"user_id\": 1,\n            \"project\": {\n                \"id\": 1,\n                \"title\": \"Updated Project Title\",\n                \"description\": \"Updated project description\",\n                \"created_at\": \"2025-10-16 16:09:14\",\n                \"updated_at\": \"2025-10-16 16:17:31\"\n            },\n            \"user\": {\n                \"id\": 1,\n                \"name\": \"Ahmed Ali\",\n                \"email\": \"ahmed.ali@issuetracker.test\",\n                \"created_at\": \"2025-10-16 16:09:14\"\n            },\n            \"comments\": [],\n            \"comments_count\": 0,\n            \"labels\": [],\n            \"created_at\": \"2025-10-16 16:23:32\",\n            \"updated_at\": \"2025-10-16 16:23:32\"\n        }\n    ]\n}"
+						}
+					]
+				},
+				{
+					"name": "Test Transaction (Full)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Critical Database Migration Issue\",\n    \"description\": \"Production database needs urgent migration\",\n    \"status\": \"open\",\n    \"priority\": \"urgent\",\n    \"code\": \"db-migration-urgent\",\n    \"due_window\": {\n        \"start_date\": \"2025-10-17\",\n        \"end_date\": \"2025-10-18\"\n    },\n    \"project_id\": 1,\n    \"user_id\": 1,\n    \"initial_comment\": \"This is extremely urgent! Production database is experiencing issues and needs immediate migration. All hands on deck!\",\n    \"labels\": [\"Critical\", \"Database\", \"Production\", \"Emergency\", \"Backend\"]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/issue-tracker/issues",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"issue-tracker",
+								"issues"
+							]
+						},
+						"description": "Test Transaction: This creates an Issue + 1 Comment + 5 Labels all in a single database transaction. If any part fails, everything rolls back."
+					},
+					"response": [
+						{
+							"name": "Test Transaction (Full)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"title\": \"Critical Database Migration Issue\",\n    \"description\": \"Production database needs urgent migration\",\n    \"status\": \"open\",\n    \"priority\": \"urgent\",\n    \"code\": \"db-migration-urgent\",\n    \"due_window\": {\n        \"start_date\": \"2025-10-17\",\n        \"end_date\": \"2025-10-18\"\n    },\n    \"project_id\": 1,\n    \"user_id\": 1,\n    \"initial_comment\": \"This is extremely urgent! Production database is experiencing issues and needs immediate migration. All hands on deck!\",\n    \"labels\": [\"Critical\", \"Database\", \"Production\", \"Emergency\", \"Backend\"]\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/issue-tracker/issues",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"issue-tracker",
+										"issues"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "localhost:8000"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:24:34 GMT"
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 16 Oct 2025 16:24:34 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.2.4"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "X-RateLimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-RateLimit-Remaining",
+									"value": "98"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status_code\": 201,\n    \"message\": \"Issue created successfully\",\n    \"data\": {\n        \"id\": 10,\n        \"title\": \"Critical Database Migration Issue\",\n        \"formatted_title\": \"[DB-MIGRATION-URGENT] Critical Database Migration Issue\",\n        \"description\": \"Production database needs urgent migration\",\n        \"status\": \"open\",\n        \"status_label\": \"Open\",\n        \"priority\": \"urgent\",\n        \"priority_label\": \"Urgent\",\n        \"code\": \"DB-MIGRATION-URGENT\",\n        \"due_window\": {\n            \"start_date\": \"2025-10-17\",\n            \"end_date\": \"2025-10-18\",\n            \"is_overdue\": false,\n            \"days_remaining\": 1,\n            \"duration\": 1\n        },\n        \"project_id\": \"1\",\n        \"user_id\": \"1\",\n        \"comments\": [\n            {\n                \"id\": 8,\n                \"content\": \"This is extremely urgent! Production database is experiencing issues and needs immediate migration. All hands on deck!\",\n                \"user_id\": 1,\n                \"issue_id\": 10,\n                \"created_at\": \"2025-10-16 16:24:34\",\n                \"updated_at\": \"2025-10-16 16:24:34\"\n            }\n        ],\n        \"labels\": [\n            {\n                \"id\": 15,\n                \"title\": \"Critical\",\n                \"issue_id\": 10,\n                \"created_at\": \"2025-10-16 16:24:34\",\n                \"updated_at\": \"2025-10-16 16:24:34\"\n            },\n            {\n                \"id\": 16,\n                \"title\": \"Database\",\n                \"issue_id\": 10,\n                \"created_at\": \"2025-10-16 16:24:34\",\n                \"updated_at\": \"2025-10-16 16:24:34\"\n            },\n            {\n                \"id\": 17,\n                \"title\": \"Production\",\n                \"issue_id\": 10,\n                \"created_at\": \"2025-10-16 16:24:34\",\n                \"updated_at\": \"2025-10-16 16:24:34\"\n            },\n            {\n                \"id\": 18,\n                \"title\": \"Emergency\",\n                \"issue_id\": 10,\n                \"created_at\": \"2025-10-16 16:24:34\",\n                \"updated_at\": \"2025-10-16 16:24:34\"\n            },\n            {\n                \"id\": 19,\n                \"title\": \"Backend\",\n                \"issue_id\": 10,\n                \"created_at\": \"2025-10-16 16:24:34\",\n                \"updated_at\": \"2025-10-16 16:24:34\"\n            }\n        ],\n        \"created_at\": \"2025-10-16 16:24:34\",\n        \"updated_at\": \"2025-10-16 16:24:34\"\n    }\n}"
+						}
+					]
+				}
+			],
+			"description": "Dedicated folder for testing advanced Eloquent features (Mutator, Accessor, Custom Cast, Scopes, withCount, whereRelation, Transactions)"
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		}
+	]
+}
